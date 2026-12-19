@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoninVerse - Portal de Animes e Mangás</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        rv: {
+                            bg: '#09090b',
+                            surface: '#111116',
+                            card: '#16161d',
+                            border: '#27272a',
+                            crimson: '#e11d48',
+                            crimsonLight: '#f43f5e',
+                            crimsonHover: '#be123c'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            font-family: 'Inter', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hero-glow {
+            box-shadow: 0 0 40px -10px rgba(225, 29, 72, 0.22), 0 0 24px -8px rgba(147, 51, 234, 0.16);
+        }
+    </style>
+</head>
+<body class="bg-rv-bg text-zinc-100 min-h-screen flex flex-col selection:bg-rv-crimson selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-rv-bg/95 backdrop-blur-md border-b border-rv-border">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6">
+            <div class="h-16 flex items-center justify-between gap-2 sm:gap-4">
+                <!-- Brand Logo -->
+                <button type="button" data-action="go-home" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rv-crimson flex items-center justify-center shadow-lg shadow-rose-950/50 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 6c4-2 12-2 16 0" />
+                            <path d="M6 10h12" />
+                            <path d="M8 6v14" />
+                            <path d="M16 6v14" />
+                        </svg>
+                    </div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Ronin<span class="text-rv-crimsonLight">Verse</span></span>
+                </button>
+
+                <!-- Search Bar -->
+                <div class="relative flex-1 max-w-md mx-1 sm:mx-4">
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        <input id="searchInput" type="text" autocomplete="off" placeholder="Buscar anime ou mangá..." class="w-full bg-rv-surface border border-rv-border rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-rv-crimson transition-colors" />
+                    </div>
+                    <div id="searchDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-rv-surface border border-rv-border rounded-2xl shadow-2xl overflow-hidden z-50 max-h-80 overflow-y-auto"></div>
+                </div>
+
+                <!-- Header Buttons -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" id="favoritesFilterBtn" data-action="toggle-favorites-filter" title="Meus Favoritos" class="p-2 sm:p-2.5 rounded-xl bg-rv-surface border border-rv-border text-zinc-300 hover:text-rv-crimsonLight hover:border-rv-crimson transition-colors">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                        </svg>
+                    </button>
+                    <button type="button" id="authHeaderBtn" data-action="auth-header" class="px-3 sm:px-4 py-2 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-xs sm:text-sm font-semibold transition-colors">
+                        Entrar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar pb-2.5 -mx-1 px-1">
+                <button type="button" data-action="nav-tab" data-tab="inicio" class="nav-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-rv-crimson text-white transition-colors">Início</button>
+                <button type="button" data-action="nav-tab" data-tab="animes" class="nav-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white hover:bg-rv-surface transition-colors">Animes</button>
+                <button type="button" data-action="nav-tab" data-tab="mangas" class="nav-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white hover:bg-rv-surface transition-colors">Mangás</button>
+                <button type="button" data-action="nav-tab" data-tab="calendario" class="nav-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white hover:bg-rv-surface transition-colors">Calendário</button>
+                <button type="button" data-action="nav-tab" data-tab="curiosidades" class="nav-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white hover:bg-rv-surface transition-colors">Curiosidades</button>
+                <button type="button" data-action="nav-tab" data-tab="comunidade" class="nav-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:text-white hover:bg-rv-surface transition-colors">Comunidade</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Catalog View -->
+    <main id="mainView" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-12">
+
+        <!-- Hero Banner -->
+        <section class="relative rounded-3xl overflow-hidden bg-rv-surface border border-rv-border hero-glow p-5 sm:p-9">
+            <div class="absolute inset-0 bg-gradient-to-br from-rv-crimson/15 via-purple-900/10 to-transparent pointer-events-none"></div>
+            <div class="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rv-crimson/15 border border-rv-crimson/30 text-rv-crimsonLight text-[11px] font-bold uppercase tracking-wider">
+                    Portal Híbrido
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                    Explore <span class="text-rv-crimsonLight">animes e mangás</span> em um só lugar.
+                </h1>
+                <p class="text-xs sm:text-base text-zinc-400 leading-relaxed">
+                    Catálogo organizado, trailers oficiais, leitor de mangá vertical, calendário semanal, curiosidades, comunidade e redirecionamento direto.
+                </p>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button type="button" data-action="nav-tab" data-tab="animes" class="px-4 sm:px-5 py-2.5 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-xs sm:text-sm font-semibold transition-colors shadow-lg shadow-rose-950/40">
+                        Explorar Animes
+                    </button>
+                    <button type="button" data-action="nav-tab" data-tab="mangas" class="px-4 sm:px-5 py-2.5 rounded-xl bg-rv-card border border-rv-border hover:border-rv-crimson text-white text-xs sm:text-sm font-semibold transition-colors">
+                        Explorar Mangás
+                    </button>
+                    <button type="button" data-action="open-modal" data-modal="donateModal" class="px-4 sm:px-5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 hover:bg-amber-500/25 text-amber-400 text-xs sm:text-sm font-semibold transition-colors">
+                        Ajudar o Criador (Pix)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="catalogo" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-rv-crimsonLight">Catálogo</p>
+                    <h2 id="catalogTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Animes e Mangás</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="genreSelect" class="bg-rv-surface border border-rv-border rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rv-crimson">
+                        <option value="Todos">Todos os gêneros</option>
+                        <option value="Ação">Ação</option>
+                        <option value="Aventura">Aventura</option>
+                        <option value="Fantasia">Fantasia</option>
+                        <option value="Fantasia Sombria">Fantasia Sombria</option>
+                        <option value="Histórico">Histórico</option>
+                    </select>
+                </div>
+            </div>
+            <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section id="calendario" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-rv-crimsonLight">Programação</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Calendário Semanal</h2>
+                </div>
+                <div id="calendarDays" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- Curiosities Section -->
+        <section id="curiosidades" class="space-y-4">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-rv-crimsonLight">Fatos &amp; Bastidores</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Curiosidades</h2>
+            </div>
+            <div id="curiositiesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- Community Wall Section -->
+        <section id="comunidade" class="space-y-4">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-rv-crimsonLight">Mural Otaku</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Comunidade</h2>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">Compartilhe recomendações e curta publicações reais.</p>
+            </div>
+            <form id="communityForm" class="bg-rv-surface border border-rv-border rounded-2xl p-4 sm:p-5 space-y-3">
+                <textarea id="communityInput" rows="3" placeholder="Escreva uma recomendação, opinião ou teoria..." class="w-full bg-rv-bg border border-rv-border rounded-xl p-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-rv-crimson"></textarea>
+                <div class="flex justify-end">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-xs sm:text-sm font-semibold transition-colors">
+                        Publicar
+                    </button>
+                </div>
+            </form>
+            <div id="communityGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+    </main>
+
+    <!-- Dedicated Detail View (Anime or Manga) -->
+    <div id="detailView" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6"></div>
+
+    <!-- Footer -->
+    <footer class="border-t border-rv-border bg-rv-surface/50 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <p class="text-base font-extrabold text-white">Ronin<span class="text-rv-crimsonLight">Verse</span></p>
+                <p class="text-xs text-zinc-500">O RoninVerse não hospeda arquivos; links externos levam a páginas de terceiros.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-action="open-modal" data-modal="donateModal" class="px-3.5 py-2 rounded-xl bg-rv-surface border border-rv-border hover:border-amber-500 text-xs font-semibold text-amber-400 transition-colors">
+                    Ajudar o Criador (Pix)
+                </button>
+                <button type="button" data-action="open-modal" data-modal="bugModal" class="px-3.5 py-2 rounded-xl bg-rv-surface border border-rv-border hover:border-rv-crimson text-xs font-semibold text-zinc-300 transition-colors">
+                    Reportar Bug
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-rv-surface border border-rv-border rounded-3xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-rv-border">
+                <h3 class="font-bold text-white">Entrar no RoninVerse</h3>
+                <button type="button" data-action="close-modal" data-modal="authModal" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <form id="authForm" class="p-5 space-y-4">
+                <div class="space-y-1.5">
+                    <label for="authNameInput" class="block text-xs font-semibold text-zinc-400">Seu nome ou apelido</label>
+                    <input id="authNameInput" type="text" required placeholder="Ex: RoninBR" class="w-full bg-rv-bg border border-rv-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-rv-crimson" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-sm font-semibold transition-colors">
+                    Acessar Conta
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pix Donation Modal -->
+    <div id="donateModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-rv-surface border border-rv-border rounded-3xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-rv-border">
+                <h3 class="font-bold text-white">Ajudar o Criador (Pix)</h3>
+                <button type="button" data-action="close-modal" data-modal="donateModal" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <div class="p-5 space-y-4 text-center">
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                    Gostou do RoninVerse? Qualquer apoio via Pix ajuda a manter o projeto online.
+                </p>
+                <div class="bg-rv-bg border border-rv-border rounded-2xl p-3.5">
+                    <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-bold mb-1">Chave Pix (E-mail)</p>
+                    <p class="text-sm font-mono font-semibold text-amber-400 select-all">anjinhobh429@gmail.com</p>
+                </div>
+                <button type="button" data-action="copy-pix" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-bold transition-colors">
+                    Copiar Chave Pix
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bug Report Modal -->
+    <div id="bugModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-rv-surface border border-rv-border rounded-3xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-rv-border">
+                <h3 class="font-bold text-white">Reportar Bug</h3>
+                <button type="button" data-action="close-modal" data-modal="bugModal" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <form id="bugForm" class="p-5 space-y-3">
+                <textarea id="bugDescription" rows="4" required placeholder="Descreva o problema encontrado..." class="w-full bg-rv-bg border border-rv-border rounded-xl p-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-rv-crimson"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-sm font-semibold transition-colors">
+                    Enviar Relatório
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Built-in Vertical Manga Reader Modal -->
+    <div id="mangaReaderModal" class="hidden fixed inset-0 z-50 bg-[#050507] flex flex-col">
+        <div class="shrink-0 bg-rv-surface border-b border-rv-border px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button type="button" data-action="close-reader" class="px-3 py-1.5 rounded-xl bg-rv-card border border-rv-border hover:border-rv-crimson text-xs font-semibold text-zinc-200 shrink-0 transition-colors">
+                    Fechar
+                </button>
+                <h3 id="readerTitle" class="font-bold text-white text-xs sm:text-sm truncate">Leitor de Mangá</h3>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="readerPrevBtn" data-action="reader-prev" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rv-card border border-rv-border hover:border-rv-crimson text-xs font-semibold text-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                    Anterior
+                </button>
+                <select id="readerChapterSelect" class="bg-rv-bg border border-rv-border rounded-xl px-2 py-1.5 text-xs text-white focus:outline-none focus:border-rv-crimson max-w-[130px] sm:max-w-none"></select>
+                <button type="button" id="readerNextBtn" data-action="reader-next" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                    Próximo
+                </button>
+            </div>
+        </div>
+        <div id="readerScrollArea" class="flex-1 overflow-y-auto px-2 sm:px-4 py-6">
+            <div id="readerPagesContainer" class="max-w-3xl mx-auto space-y-4"></div>
+            <div class="max-w-3xl mx-auto mt-8 pt-6 border-t border-rv-border flex items-center justify-between gap-3">
+                <button type="button" id="readerPrevBottomBtn" data-action="reader-prev" class="px-4 py-2.5 rounded-xl bg-rv-surface border border-rv-border hover:border-rv-crimson text-xs sm:text-sm font-semibold text-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                    &larr; Cap. Anterior
+                </button>
+                <button type="button" id="readerNextBottomBtn" data-action="reader-next" class="px-4 py-2.5 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                    Próximo Cap. &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-zinc-900 border border-rv-border text-white text-xs font-semibold shadow-2xl"></div>
+
+    <!-- Single Application Script -->
+    <script>
+        (function () {
+            "use strict";
+
+            // ==========================================
+            // SAFE HELPERS (LOCAL STORAGE & ESCAPING)
+            // ==========================================
+            function safeGet(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw) return fallback;
+                    const parsed = JSON.parse(raw);
+                    return parsed === null || parsed === undefined ? fallback : parsed;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function safeSet(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {}
+            }
+
+            function escapeHtml(str) {
+                return String(str === null || str === undefined ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function makeChapterList(fromNum, toNum) {
+                const list = [];
+                for (let n = fromNum; n >= toNum; n -= 1) {
+                    list.push({
+                        number: n,
+                        title: "Cap. " + n,
+                        date: "15 DE OUT.",
+                        pages: ["", "", ""]
+                    });
+                }
+                return list;
+            }
+
+            // ==========================================
+            // SOURCES (OFFICIAL & EXTERNAL)
+            // ==========================================
+            const OFFICIAL_ANIME = [
+                { label: "Crunchyroll", url: "https://www.crunchyroll.com/search?q=" },
+                { label: "Netflix", url: "https://www.netflix.com/search?q=" },
+                { label: "Prime Video", url: "https://www.primevideo.com/search/ref=atv_nb_sr?phrase=" },
+                { label: "Disney+", url: "https://www.disneyplus.com/search?q=" }
+            ];
+
+            const OFFICIAL_MANGA = [
+                { label: "MANGA Plus", url: "https://mangaplus.shueisha.co.jp/updates" },
+                { label: "Panini", url: "https://panini.com.br/catalogsearch/result/?q=" },
+                { label: "JBC", url: "https://editorajbc.com.br/?s=" },
+                { label: "Amazon", url: "https://www.amazon.com.br/s?k=" }
+            ];
+
+            const EXTERNAL_ANIME = [
+                { label: "Anime Fire", url: "https://animefire.plus" },
+                { label: "Animes Online", url: "https://animesonlinecc.to" },
+                { label: "Animes Digital", url: "https://animesdigital.org" }
+            ];
+
+            const EXTERNAL_MANGA = [
+                { label: "Mangás Livres", url: "https://mangalivre.blog" },
+                { label: "MANGA MILLION", url: "https://mangamillion.com" },
+                { label: "Zinnes", url: "https://zinnes.com.br" }
+            ];
+
+            // ==========================================
+            // CATALOG DATA (12 WORKS: 6 ANIMES + 6 MANGAS)
+            // ==========================================
+            const WORKS = [
+                { id: 1, slug: "attack-on-titan", type: "Anime", title: "Attack on Titan", author: "Hajime Isayama", tags: ["Ação", "Drama", "Militar", "Shounen"], status: "Concluído", genre: "Ação", rating: "9.1", year: "2013", image: "https://cdn.myanimelist.net/images/anime/10/47347l.jpg", gradient: "from-rose-950 via-zinc-900 to-black", youtubeId: "MGRm4IzK1SQ", synopsis: "A humanidade luta pela sobrevivência atrás de muralhas gigantescas contra titãs devoradores." },
+                { id: 2, slug: "solo-leveling", type: "Anime", title: "Solo Leveling", author: "Chugong / DUBU", tags: ["Ação", "Fantasia", "Dungeon", "Sistema"], status: "Em andamento", genre: "Ação", rating: "8.8", year: "2024", image: "https://cdn.myanimelist.net/images/anime/1801/142390l.jpg", gradient: "from-indigo-950 via-slate-900 to-black", youtubeId: "I6JIwjWOhnQ", synopsis: "O caçador mais fraco do mundo desperta um sistema misterioso que lhe permite subir de nível sozinho." },
+                { id: 3, slug: "demon-slayer", type: "Anime", title: "Demon Slayer", author: "Koyoharu Gotouge", tags: ["Ação", "Fantasia", "Demônios", "Histórico"], status: "Em andamento", genre: "Fantasia", rating: "8.9", year: "2019", image: "https://cdn.myanimelist.net/images/anime/1286/99889l.jpg", gradient: "from-emerald-950 via-zinc-900 to-black", youtubeId: "VQGCKyvzIM4", synopsis: "Tanjiro busca uma cura para sua irmã Nezuko enquanto enfrenta as Doze Luas Demoníacas." },
+                { id: 4, slug: "jujutsu-kaisen", type: "Anime", title: "Jujutsu Kaisen", author: "Gege Akutami", tags: ["Ação", "Sobrenatural", "Maldições", "Shounen"], status: "Em andamento", genre: "Ação", rating: "8.7", year: "2020", image: "https://cdn.myanimelist.net/images/anime/1171/109222l.jpg", gradient: "from-blue-950 via-zinc-900 to-black", youtubeId: "4A_X-Dvl0ws", synopsis: "Yuji Itadori engole um dedo amaldiçoado e entra no mundo dos feiticeiros jujutsu." },
+                { id: 5, slug: "one-piece", type: "Anime", title: "One Piece", author: "Eiichiro Oda", tags: ["Aventura", "Ação", "Piratas", "Shounen"], status: "Em andamento", genre: "Aventura", rating: "9.0", year: "1999", image: "https://cdn.myanimelist.net/images/anime/6/73245l.jpg", gradient: "from-sky-950 via-red-950 to-black", youtubeId: "MCb13lbVGE0", synopsis: "Monkey D. Luffy e sua tripulação navegam pela Grand Line em busca do tesouro One Piece." },
+                { id: 6, slug: "vinland-saga", type: "Anime", title: "Vinland Saga", author: "Makoto Yukimura", tags: ["Histórico", "Ação", "Drama", "Seinen"], status: "Em andamento", genre: "Histórico", rating: "8.8", year: "2019", image: "https://cdn.myanimelist.net/images/anime/1500/103005l.jpg", gradient: "from-amber-950 via-stone-900 to-black", youtubeId: "f8JrZ7Q_p-8", synopsis: "O jovem Thorfinn busca vingança em meio às guerras vikings e descobre o verdadeiro peso da espada." },
+                { id: 7, slug: "chainsaw-man", type: "Mangá", title: "Chainsaw Man", author: "Tatsuki Fujimoto", tags: ["Ação", "Demônios", "Sobrenatural", "Dark", "Shounen"], status: "Em andamento", genre: "Ação", rating: "8.7", year: "2018", image: "https://cdn.myanimelist.net/images/manga/3/216464l.jpg", gradient: "from-orange-950 via-red-950 to-black", synopsis: "Denji se funde ao demônio-motosserra Pochita e passa a caçar demônios em troca de uma vida comum.", chapters: [] },
+                { id: 8, slug: "berserk", type: "Mangá", title: "Berserk", author: "Kentaro Miura", tags: ["Fantasia Sombria", "Ação", "Drama", "Seinen", "Medieval"], status: "Em andamento", genre: "Fantasia Sombria", rating: "9.5", year: "1989", image: "https://cdn.myanimelist.net/images/manga/1/157897l.jpg", gradient: "from-red-950 via-zinc-950 to-black", synopsis: "Guts, o Espadachim Negro, vaga por um mundo brutal em busca de vingança e sobrevivência.", chapters: [] },
+                { id: 9, slug: "vagabond", type: "Mangá", title: "Vagabond", author: "Takehiko Inoue", tags: ["Histórico", "Samurai", "Artes Marciais", "Seinen"], status: "Em andamento", genre: "Histórico", rating: "9.2", year: "1998", image: "https://cdn.myanimelist.net/images/manga/1/259070l.jpg", gradient: "from-stone-900 via-amber-950 to-black", synopsis: "A jornada filosófica e sangrenta de Shinmen Takezo até se tornar o lendário samurai Miyamoto Musashi.", chapters: [] },
+                { id: 10, slug: "jujutsu-kaisen-manga", type: "Mangá", title: "Jujutsu Kaisen (Mangá)", author: "Gege Akutami", tags: ["Ação", "Sobrenatural", "Maldições", "Shounen"], status: "Concluído", genre: "Ação", rating: "8.8", year: "2018", image: "https://cdn.myanimelist.net/images/manga/3/210341l.jpg", gradient: "from-purple-950 via-zinc-900 to-black", synopsis: "Acompanhe o mangá original de Yuji Itadori e Gojo Satoru nas batalhas mais intensas contra maldições.", chapters: [] },
+                { id: 11, slug: "solo-leveling-manhwa", type: "Mangá", title: "Solo Leveling (Manhwa)", author: "Chugong / DUBU", tags: ["Web Comic", "Full Color", "Ação", "Fantasia", "Dungeon"], status: "Concluído", genre: "Fantasia", rating: "9.0", year: "2018", image: "https://cdn.myanimelist.net/images/manga/3/222295l.jpg", gradient: "from-violet-950 via-slate-950 to-black", synopsis: "A obra colorida em formato webtoon onde Sung Jin-Woo ascende de Rank-E para o Monarca das Sombras.", chapters: [] },
+                { id: 12, slug: "one-punch-man", type: "Mangá", title: "One Punch Man", author: "ONE / Yusuke Murata", tags: ["Ação", "Comédia", "Super-Heróis", "Seinen"], status: "Em andamento", genre: "Ação", rating: "8.8", year: "2012", image: "https://cdn.myanimelist.net/images/manga/3/80661l.jpg", gradient: "from-yellow-950 via-zinc-900 to-black", synopsis: "Saitama treina tanto que derrota qualquer inimigo com um único soco, vivendo entediado em busca de um desafio.", chapters: [] }
+            ];
+
+            const CALENDAR_ITEMS = [
+                { day: "Segunda", time: "14:00", workId: 7, note: "Novo capítulo (Previsão)" },
+                { day: "Quarta", time: "18:00", workId: 3, note: "Destaque da semana" },
+                { day: "Quinta", time: "16:30", workId: 4, note: "Revisão da comunidade" },
+                { day: "Sexta", time: "12:00", workId: 6, note: "Episódio em destaque" },
+                { day: "Sábado", time: "15:00", workId: 2, note: "Novo episódio (Previsão)" },
+                { day: "Domingo", time: "11:00", workId: 5, note: "Lançamento semanal" }
+            ];
+
+            const CURIOSITIES = [
+                { id: "cur-1", tag: "One Piece", text: "Eiichiro Oda originalmente planejou que One Piece duraria apenas cinco anos, mas o mundo cresceu muito além do previsto." },
+                { id: "cur-2", tag: "Attack on Titan", text: "As expressões e movimentos de alguns titãs foram inspirados por pessoas embriagadas que Hajime Isayama observou em um café." },
+                { id: "cur-3", tag: "Berserk", text: "A espada Dragon Slayer de Guts foi desenhada tão grande que sua massa realista impediria qualquer ser humano comum de erguê-la." }
+            ];
+
+            // ==========================================
+            // STATE
+            // ==========================================
+            let externalChaptersJson = null;
+            let filterType = "Todos";
+            let filterGenre = "Todos";
+            let onlyFavorites = false;
+            let activeCalendarDay = "Todos";
+            let currentWorkId = null;
+            let currentReaderWorkId = null;
+            let currentReaderChapterIdx = 0;
+            let chapterViewMode = "grid";
+            let chapterSearchQuery = "";
+
+            let favorites = safeGet("rv_favorites", []);
+            let currentUser = safeGet("rv_user", null);
+            let likedCuriosities = safeGet("rv_liked_curiosities", {});
+            let likedPosts = safeGet("rv_liked_posts", {});
+            let communityPosts = safeGet("rv_community_posts", [
+                { id: "post-1", author: "Equipe RoninVerse", text: "Bem-vindo ao mural! Deixe sua recomendação de anime ou mangá.", createdAt: "Agora" }
+            ]);
+
+            // Optional capitulos.json loader (silent fallback)
+            function loadExternalChaptersJson() {
+                try {
+                    if (typeof fetch !== "function") return;
+                    fetch("./capitulos.json")
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (data) {
+                            if (data && typeof data === "object") externalChaptersJson = data;
+                        })
+                        .catch(function () {});
+                } catch (e) {}
+            }
+
+            function getMangaChapters(work) {
+                try {
+                    if (externalChaptersJson && work.slug && externalChaptersJson[work.slug]) {
+                        const entry = externalChaptersJson[work.slug];
+                        if (Array.isArray(entry.chapters) && entry.chapters.length > 0) return entry.chapters;
+                    }
+                    if (Array.isArray(work.chapters) && work.chapters.length > 0) return work.chapters;
+                } catch (e) {}
+                return [];
+            }
+
+            // ==========================================
+            // UI HELPERS
+            // ==========================================
+            function showToast(msg) {
+                try {
+                    const el = document.getElementById("toast");
+                    if (!el) return;
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                    clearTimeout(showToast._t);
+                    showToast._t = setTimeout(function () { el.classList.add("hidden"); }, 2600);
+                } catch (e) {}
+            }
+
+            function openModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove("hidden");
+            }
+
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add("hidden");
+            }
+
+            function updateAuthButton() {
+                const btn = document.getElementById("authHeaderBtn");
+                if (!btn) return;
+                if (currentUser && currentUser.name) {
+                    btn.textContent = currentUser.name;
+                    btn.className = "px-3 sm:px-4 py-2 rounded-xl bg-rv-surface border border-rv-border hover:border-rv-crimson text-white text-xs sm:text-sm font-semibold transition-colors max-w-[120px] truncate";
+                } else {
+                    btn.textContent = "Entrar";
+                    btn.className = "px-3 sm:px-4 py-2 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-xs sm:text-sm font-semibold transition-colors";
+                }
+            }
+
+            function copyText(text, successMsg) {
+                try {
+                    const temp = document.createElement("textarea");
+                    temp.value = text;
+                    temp.style.position = "fixed";
+                    temp.style.opacity = "0";
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(temp);
+                    showToast(successMsg);
+                } catch (e) {
+                    showToast("Copie: " + text);
+                }
+            }
+
+            // ==========================================
+            // RENDER: CLEAN CATALOG CARDS
+            // (NO watermark text, NO duplicate title/genre inside poster)
+            // ==========================================
+            function renderCatalog() {
+                try {
+                    const grid = document.getElementById("catalogGrid");
+                    const titleEl = document.getElementById("catalogTitle");
+                    if (!grid) return;
+
+                    let list = WORKS.slice();
+                    if (filterType !== "Todos") list = list.filter(function (w) { return w.type === filterType; });
+                    if (filterGenre !== "Todos") list = list.filter(function (w) { return w.genre === filterGenre; });
+                    if (onlyFavorites) list = list.filter(function (w) { return favorites.indexOf(w.id) !== -1; });
+
+                    if (titleEl) {
+                        if (onlyFavorites) titleEl.textContent = "Meus Favoritos";
+                        else if (filterType === "Anime") titleEl.textContent = "Animes";
+                        else if (filterType === "Mangá") titleEl.textContent = "Mangás";
+                        else titleEl.textContent = "Animes e Mangás";
+                    }
+
+                    if (list.length === 0) {
+                        grid.innerHTML = '<div class="col-span-full bg-rv-surface border border-rv-border rounded-2xl p-8 text-center text-sm text-zinc-400">Nenhuma obra encontrada para este filtro.</div>';
+                        return;
+                    }
+
+                    let html = "";
+                    list.forEach(function (w) {
+                        const isFav = favorites.indexOf(w.id) !== -1;
+                        const typeBadgeClass = w.type === "Mangá"
+                            ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
+                            : "bg-sky-500/20 text-sky-300 border-sky-500/30";
+                        const statusBadgeClass = w.status === "Concluído"
+                            ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+                            : "bg-rose-500/20 text-rose-300 border-rose-500/30";
+
+                        html += '<article class="group bg-rv-surface border border-rv-border hover:border-rv-crimson rounded-2xl overflow-hidden cursor-pointer transition-all flex flex-col" data-action="open-work" data-id="' + w.id + '">';
+                        // Clean poster container: real cover image + subtle bottom scrim + badges + heart
+                        html += '<div class="relative aspect-[3/4] overflow-hidden bg-gradient-to-br ' + escapeHtml(w.gradient) + '">';
+                        if (w.image) {
+                            html += '<img src="' + escapeHtml(w.image) + '" alt="' + escapeHtml(w.title) + '" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display=\'none\'" />';
+                        }
+                        html += '<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>';
+                        html += '<div class="absolute top-2 left-2 flex flex-col gap-1 items-start pointer-events-none z-10">';
+                        html += '<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold backdrop-blur-sm ' + typeBadgeClass + '">' + escapeHtml(w.type) + '</span>';
+                        html += '<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold backdrop-blur-sm ' + statusBadgeClass + '">' + escapeHtml(w.status) + '</span>';
+                        html += '</div>';
+                        html += '<button type="button" data-action="toggle-fav" data-id="' + w.id + '" title="Favoritar" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-sm flex items-center justify-center transition-colors z-10">';
+                        html += '<svg class="w-4 h-4 pointer-events-none ' + (isFav ? "text-rv-crimsonLight fill-rv-crimsonLight" : "text-white") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+                        html += '</button>';
+                        html += '</div>';
+                        // Below poster: title ONCE, genre left, star rating right
+                        html += '<div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">';
+                        html += '<h3 class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">' + escapeHtml(w.title) + '</h3>';
+                        html += '<div class="flex items-center justify-between text-[11px] text-zinc-400">';
+                        html += '<span class="truncate pr-1">' + escapeHtml(w.genre) + '</span>';
+                        html += '<span class="font-semibold text-amber-400 shrink-0">&#9733; ' + escapeHtml(w.rating) + '</span>';
+                        html += '</div>';
+                        html += '</div>';
+                        html += '</article>';
+                    });
+                    grid.innerHTML = html;
+                } catch (e) {}
+            }
+
+            // ==========================================
+            // RENDER: CALENDAR
+            // ==========================================
+            function renderCalendar() {
+                try {
+                    const daysContainer = document.getElementById("calendarDays");
+                    const grid = document.getElementById("calendarGrid");
+                    if (!daysContainer || !grid) return;
+
+                    const days = ["Todos", "Segunda", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+                    daysContainer.innerHTML = days.map(function (d) {
+                        const active = d === activeCalendarDay;
+                        return '<button type="button" data-action="calendar-day" data-day="' + escapeHtml(d) + '" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ' + (active ? "bg-rv-crimson text-white" : "bg-rv-surface border border-rv-border text-zinc-400 hover:text-white") + '">' + escapeHtml(d) + '</button>';
+                    }).join("");
+
+                    const items = activeCalendarDay === "Todos"
+                        ? CALENDAR_ITEMS
+                        : CALENDAR_ITEMS.filter(function (it) { return it.day === activeCalendarDay; });
+
+                    grid.innerHTML = items.map(function (it) {
+                        const work = WORKS.find(function (w) { return w.id === it.workId; });
+                        if (!work) return "";
+                        return (
+                            '<div data-action="open-work" data-id="' + work.id + '" class="bg-rv-surface border border-rv-border hover:border-rv-crimson rounded-2xl p-3.5 cursor-pointer transition-colors flex items-center justify-between gap-3">' +
+                                '<div class="flex items-center gap-3 min-w-0">' +
+                                    '<div class="w-11 h-14 rounded-lg overflow-hidden bg-gradient-to-br ' + escapeHtml(work.gradient) + ' shrink-0">' +
+                                        (work.image ? '<img src="' + escapeHtml(work.image) + '" alt="' + escapeHtml(work.title) + '" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display=\'none\'" />' : '') +
+                                    '</div>' +
+                                    '<div class="min-w-0">' +
+                                        '<p class="text-[11px] font-bold text-rv-crimsonLight uppercase tracking-wider">' + escapeHtml(it.day) + ' &bull; ' + escapeHtml(it.time) + '</p>' +
+                                        '<h3 class="text-sm font-bold text-white truncate mt-0.5">' + escapeHtml(work.title) + '</h3>' +
+                                        '<p class="text-xs text-zinc-400 truncate">' + escapeHtml(work.type) + ' &bull; ' + escapeHtml(it.note) + '</p>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<span class="shrink-0 px-2.5 py-1 rounded-lg bg-rv-card border border-rv-border text-[11px] font-semibold text-zinc-300">Abrir</span>' +
+                            '</div>'
+                        );
+                    }).join("");
+                } catch (e) {}
+            }
+
+            // ==========================================
+            // RENDER: CURIOSITIES (0-BASED REAL LIKES)
+            // ==========================================
+            function renderCuriosities() {
+                try {
+                    const grid = document.getElementById("curiositiesGrid");
+                    if (!grid) return;
+                    grid.innerHTML = CURIOSITIES.map(function (c) {
+                        const isLiked = Boolean(likedCuriosities[c.id]);
+                        return (
+                            '<article class="bg-rv-surface border border-rv-border rounded-2xl p-5 flex flex-col justify-between gap-4">' +
+                                '<div class="space-y-2">' +
+                                    '<span class="inline-block px-2.5 py-0.5 rounded-lg bg-rv-crimson/15 border border-rv-crimson/30 text-rv-crimsonLight text-[11px] font-bold">' + escapeHtml(c.tag) + '</span>' +
+                                    '<p class="text-sm text-zinc-300 leading-relaxed">' + escapeHtml(c.text) + '</p>' +
+                                '</div>' +
+                                '<div class="pt-2 border-t border-rv-border">' +
+                                    '<button type="button" data-action="like-curiosity" data-id="' + escapeHtml(c.id) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ' + (isLiked ? "bg-rv-crimson/20 text-rv-crimsonLight border border-rv-crimson/40" : "bg-rv-card text-zinc-400 border border-rv-border hover:text-white") + '">' +
+                                        '<svg class="w-4 h-4 pointer-events-none ' + (isLiked ? "fill-rv-crimsonLight" : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' +
+                                        '<span>' + (isLiked ? 1 : 0) + '</span>' +
+                                    '</button>' +
+                                '</div>' +
+                            '</article>'
+                        );
+                    }).join("");
+                } catch (e) {}
+            }
+
+            // ==========================================
+            // RENDER: COMMUNITY WALL (0-BASED REAL LIKES)
+            // ==========================================
+            function renderCommunity() {
+                try {
+                    const grid = document.getElementById("communityGrid");
+                    if (!grid) return;
+                    if (!Array.isArray(communityPosts) || communityPosts.length === 0) {
+                        grid.innerHTML = '<div class="col-span-full bg-rv-surface border border-rv-border rounded-2xl p-6 text-center text-sm text-zinc-400">Nenhuma publicação ainda.</div>';
+                        return;
+                    }
+                    grid.innerHTML = communityPosts.map(function (post) {
+                        const isLiked = Boolean(likedPosts[post.id]);
+                        return (
+                            '<article class="bg-rv-surface border border-rv-border rounded-2xl p-5 flex flex-col justify-between gap-4">' +
+                                '<div class="space-y-2">' +
+                                    '<div class="flex items-center justify-between gap-2">' +
+                                        '<span class="text-sm font-bold text-white">' + escapeHtml(post.author) + '</span>' +
+                                        '<span class="text-[11px] text-zinc-500">' + escapeHtml(post.createdAt || "Recente") + '</span>' +
+                                    '</div>' +
+                                    '<p class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">' + escapeHtml(post.text) + '</p>' +
+                                '</div>' +
+                                '<div class="pt-2 border-t border-rv-border">' +
+                                    '<button type="button" data-action="like-post" data-id="' + escapeHtml(post.id) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ' + (isLiked ? "bg-rv-crimson/20 text-rv-crimsonLight border border-rv-crimson/40" : "bg-rv-card text-zinc-400 border border-rv-border hover:text-white") + '">' +
+                                        '<svg class="w-4 h-4 pointer-events-none ' + (isLiked ? "fill-rv-crimsonLight" : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' +
+                                        '<span>' + (isLiked ? 1 : 0) + '</span>' +
+                                    '</button>' +
+                                '</div>' +
+                            '</article>'
+                        );
+                    }).join("");
+                } catch (e) {}
+            }
+
+            // ==========================================
+            // RENDER: MANGA CHAPTERS (LISTA / GRID)
+            // ==========================================
+            function renderMangaChaptersSection(work) {
+                try {
+                    const container = document.getElementById("mangaChaptersContainer");
+                    if (!container) return;
+
+                    const chapters = getMangaChapters(work);
+                    if (chapters.length === 0) {
+                        container.innerHTML = '<div class="bg-rv-card border border-rv-border rounded-2xl p-6 text-center text-xs sm:text-sm text-zinc-400">Nenhum capítulo adicionado ainda.</div>';
+                        return;
+                    }
+
+                    const q = chapterSearchQuery.trim().toLowerCase();
+                    const filtered = chapters
+                        .map(function (ch, idx) { return { ch: ch, idx: idx }; })
+                        .filter(function (entry) {
+                            if (!q) return true;
+                            return ("cap. " + entry.ch.number).indexOf(q) !== -1 || String(entry.ch.number).indexOf(q) !== -1;
+                        });
+
+                    if (filtered.length === 0) {
+                        container.innerHTML = '<div class="bg-rv-card border border-rv-border rounded-2xl p-6 text-center text-xs text-zinc-400">Nenhum capítulo encontrado.</div>';
+                        return;
+                    }
+
+                    if (chapterViewMode === "grid") {
+                        container.innerHTML =
+                            '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">' +
+                            filtered.map(function (entry) {
+                                return (
+                                    '<div data-action="open-reader-chapter" data-id="' + work.id + '" data-chapter-idx="' + entry.idx + '" class="bg-[#0d0f17] border border-zinc-800 hover:border-rv-crimson rounded-xl p-3 flex flex-col gap-2.5 cursor-pointer transition-colors group">' +
+                                        '<div class="flex items-center justify-between gap-1.5">' +
+                                            '<span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white group-hover:text-rv-crimsonLight transition-colors">' +
+                                                '<span class="w-1.5 h-1.5 rounded-full bg-zinc-500 group-hover:bg-rv-crimsonLight"></span>Cap. ' + escapeHtml(entry.ch.number) +
+                                            '</span>' +
+                                            '<span class="px-1.5 py-0.5 rounded-md bg-zinc-800/80 text-[9px] sm:text-[10px] font-semibold text-zinc-400 uppercase whitespace-nowrap">' + escapeHtml(entry.ch.date || "15 DE OUT.") + '</span>' +
+                                        '</div>' +
+                                        '<div>' +
+                                            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-zinc-700/80 text-[11px] font-semibold text-zinc-300 group-hover:border-rv-crimson/60 group-hover:text-white transition-colors">' +
+                                                '<svg class="w-3 h-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>' +
+                                                'Ler' +
+                                            '</span>' +
+                                        '</div>' +
+                                    '</div>'
+                                );
+                            }).join("") +
+                            '</div>';
+                    } else {
+                        container.innerHTML =
+                            '<div class="space-y-2">' +
+                            filtered.map(function (entry) {
+                                return (
+                                    '<div data-action="open-reader-chapter" data-id="' + work.id + '" data-chapter-idx="' + entry.idx + '" class="bg-[#0d0f17] border border-zinc-800 hover:border-rv-crimson rounded-xl px-4 py-3 flex items-center justify-between gap-3 cursor-pointer transition-colors group">' +
+                                        '<div class="flex items-center gap-2.5 min-w-0">' +
+                                            '<span class="w-1.5 h-1.5 rounded-full bg-rv-crimsonLight shrink-0"></span>' +
+                                            '<span class="text-xs sm:text-sm font-bold text-white group-hover:text-rv-crimsonLight">Cap. ' + escapeHtml(entry.ch.number) + '</span>' +
+                                            '<span class="px-2 py-0.5 rounded-md bg-zinc-800/80 text-[10px] font-semibold text-zinc-400 uppercase">' + escapeHtml(entry.ch.date || "15 DE OUT.") + '</span>' +
+                                        '</div>' +
+                                        '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-zinc-700/80 text-xs font-semibold text-zinc-300 group-hover:border-rv-crimson/60 group-hover:text-white shrink-0">Ler</span>' +
+                                    '</div>'
+                                );
+                            }).join("") +
+                            '</div>';
+                    }
+                } catch (e) {}
+            }
+
+            // ==========================================
+            // OPEN DEDICATED DETAIL PAGE
+            // ==========================================
+            function openWorkDetail(workId) {
+                try {
+                    const work = WORKS.find(function (w) { return w.id === Number(workId); });
+                    if (!work) return;
+                    currentWorkId = work.id;
+                    chapterSearchQuery = "";
+
+                    document.getElementById("mainView").classList.add("hidden");
+                    const detailView = document.getElementById("detailView");
+                    detailView.classList.remove("hidden");
+
+                    const isManga = work.type === "Mangá";
+                    const isFav = favorites.indexOf(work.id) !== -1;
+
+                    const tagsHtml = (work.tags || [work.genre, work.type]).map(function (t) {
+                        return '<span class="px-2.5 py-1 rounded-full bg-[#1a1a24] border border-zinc-700/70 text-[11px] font-semibold text-zinc-200">' + escapeHtml(t) + '</span>';
+                    }).join("");
+
+                    const officialList = isManga ? OFFICIAL_MANGA : OFFICIAL_ANIME;
+                    const officialHtml = officialList.map(function (src) {
+                        const href = src.label === "MANGA Plus" ? src.url : src.url + encodeURIComponent(work.title);
+                        return (
+                            '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-rv-card border border-sky-500/35 hover:border-sky-400 text-white text-xs sm:text-sm font-semibold transition-colors">' +
+                                '<span class="flex items-center gap-2 truncate"><span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>' + escapeHtml(src.label) + '</span>' +
+                                '<svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>' +
+                            '</a>'
+                        );
+                    }).join("");
+
+                    const externalList = isManga ? EXTERNAL_MANGA : EXTERNAL_ANIME;
+                    const externalHtml = externalList.map(function (src) {
+                        return (
+                            '<a href="' + escapeHtml(src.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-rv-card border border-emerald-500/35 hover:border-emerald-400 text-white text-xs sm:text-sm font-semibold transition-colors">' +
+                                '<span class="flex items-center gap-2 truncate"><span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>' + escapeHtml(src.label) + '</span>' +
+                                '<svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>' +
+                            '</a>'
+                        );
+                    }).join("");
+
+                    let html = '';
+                    html += '<button type="button" data-action="go-home" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rv-surface border border-rv-border hover:border-rv-crimson text-xs sm:text-sm font-semibold text-zinc-200 transition-colors">&larr; Voltar ao Catálogo</button>';
+
+                    // Hero Card (matching reference screenshot)
+                    html += '<section class="bg-rv-surface border border-rose-500/25 hero-glow rounded-3xl p-4 sm:p-6 space-y-5">';
+                    html += '<div class="flex flex-row gap-4 sm:gap-6 items-start">';
+                    // Left: vertical rounded cover
+                    html += '<div class="relative w-28 sm:w-44 aspect-[3/4] rounded-2xl overflow-hidden bg-gradient-to-br ' + escapeHtml(work.gradient) + ' border border-zinc-700/60 shrink-0 shadow-xl">';
+                    if (work.image) {
+                        html += '<img src="' + escapeHtml(work.image) + '" alt="' + escapeHtml(work.title) + '" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display=\'none\'" />';
+                    }
+                    html += '</div>';
+                    // Right: pill tags grid + Status/Autor info box
+                    html += '<div class="flex-1 min-w-0 space-y-3">';
+                    html += '<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>';
+                    html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#0d0f17] border border-zinc-800 rounded-2xl p-3 text-xs">';
+                    html += '<div><span class="text-zinc-500 font-semibold block">Status:</span><span class="text-white font-bold">' + escapeHtml(work.status) + '</span></div>';
+                    html += '<div><span class="text-zinc-500 font-semibold block">Autor:</span><span class="text-white font-bold">' + escapeHtml(work.author) + '</span></div>';
+                    html += '</div>';
+                    html += '<h1 class="hidden sm:block text-2xl font-extrabold text-white leading-tight">' + escapeHtml(work.title) + '</h1>';
+                    html += '<p class="hidden sm:block text-xs sm:text-sm text-zinc-400 leading-relaxed">' + escapeHtml(work.synopsis) + '</p>';
+                    html += '</div>';
+                    html += '</div>';
+                    // Mobile title & synopsis
+                    html += '<div class="sm:hidden space-y-1.5">';
+                    html += '<h1 class="text-xl font-extrabold text-white leading-tight">' + escapeHtml(work.title) + '</h1>';
+                    html += '<p class="text-xs text-zinc-400 leading-relaxed">' + escapeHtml(work.synopsis) + '</p>';
+                    html += '</div>';
+                    // Action bar directly underneath: 3 buttons
+                    html += '<div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">';
+                    if (isManga) {
+                        html += '<button type="button" data-action="open-reader" data-id="' + work.id + '" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-rv-crimson to-pink-600 hover:from-rv-crimsonHover hover:to-pink-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-rose-950/50 transition-all">&#9654; Iniciar Leitura</button>';
+                    }
+                    html += '<button type="button" data-action="toggle-fav" data-id="' + work.id + '" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-rv-card border border-zinc-700 hover:border-rv-crimson text-xs sm:text-sm font-semibold text-white transition-colors">' + (isFav ? "&#10084; Favoritado" : "&#9825; Favoritar") + '</button>';
+                    html += '<button type="button" data-action="share-work" data-title="' + escapeHtml(work.title) + '" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-rv-card border border-zinc-700 hover:border-rv-crimson text-xs sm:text-sm font-semibold text-zinc-200 transition-colors">Compartilhar</button>';
+                    html += '</div>';
+                    html += '</section>';
+
+                    // Manga Chapters Panel (CAPÍTULOS)
+                    if (isManga) {
+                        html += '<section class="bg-rv-surface border border-rv-border rounded-3xl p-4 sm:p-6 space-y-4">';
+                        html += '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">';
+                        html += '<h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-rv-crimson"></span>CAPÍTULOS</h2>';
+                        html += '<div class="flex items-center gap-2">';
+                        html += '<input id="chapterSearchInput" type="text" placeholder="Buscar cap. (Ex: 112)" class="flex-1 sm:w-48 bg-[#0d0f17] border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-rv-crimson" />';
+                        html += '<div class="flex items-center bg-[#0d0f17] border border-zinc-800 rounded-xl p-0.5 shrink-0">';
+                        html += '<button type="button" data-action="chapter-mode" data-mode="list" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition-colors ' + (chapterViewMode === "list" ? "bg-rv-crimson text-white" : "text-zinc-400 hover:text-white") + '">&#8801; LISTA</button>';
+                        html += '<button type="button" data-action="chapter-mode" data-mode="grid" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition-colors ' + (chapterViewMode === "grid" ? "bg-rv-crimson text-white" : "text-zinc-400 hover:text-white") + '">&#8862; GRID</button>';
+                        html += '</div>';
+                        html += '</div>';
+                        html += '</div>';
+                        html += '<div id="mangaChaptersContainer"></div>';
+                        html += '</section>';
+                    }
+
+                    // Anime Trailer (youtube-nocookie.com + Abrir no YouTube fallback)
+                    if (!isManga && work.youtubeId) {
+                        const ytUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(work.youtubeId);
+                        html += '<section class="bg-rv-surface border border-rv-border rounded-3xl overflow-hidden">';
+                        html += '<div class="px-5 py-3.5 border-b border-rv-border flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-wider text-rv-crimsonLight">Trailer Oficial</span><span class="text-xs text-zinc-400">' + escapeHtml(work.title) + '</span></div>';
+                        html += '<div class="aspect-video bg-black"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(work.youtubeId) + '?rel=0&modestbranding=1" title="Trailer de ' + escapeHtml(work.title) + '" frameborder="0" allowfullscreen></iframe></div>';
+                        html += '<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-rv-card/50">';
+                        html += '<p class="text-xs text-zinc-400">O vídeo bloqueou incorporação no navegador?</p>';
+                        html += '<a href="' + escapeHtml(ytUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-rv-crimson hover:bg-rv-crimsonHover text-white text-xs font-bold transition-colors shrink-0">Abrir no YouTube</a>';
+                        html += '</div>';
+                        html += '</section>';
+                    }
+
+                    // Onde Assistir / Ler
+                    html += '<section class="bg-rv-surface border border-rv-border rounded-3xl p-5 sm:p-6 space-y-5">';
+                    html += '<h2 class="text-lg font-extrabold text-white">' + (isManga ? "Onde Ler" : "Onde Assistir") + '</h2>';
+                    html += '<div class="space-y-3">';
+                    html += '<h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">SITES OFICIAIS</h3>';
+                    html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">' + officialHtml + '</div>';
+                    html += '</div>';
+                    html += '<div class="space-y-3 pt-4 border-t border-rv-border">';
+                    html += '<h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">FONTES EXTERNAS</h3>';
+                    html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' + externalHtml + '</div>';
+                    html += '<p class="text-[11px] text-zinc-500 pt-1">O RoninVerse não hospeda arquivos; links externos levam a páginas de terceiros.</p>';
+                    html += '</div>';
+                    html += '</section>';
+
+                    detailView.innerHTML = html;
+
+                    if (isManga) renderMangaChaptersSection(work);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } catch (e) {}
+            }
+
+            function goHome() {
+                currentWorkId = null;
+                document.getElementById("detailView").classList.add("hidden");
+                document.getElementById("detailView").innerHTML = "";
+                document.getElementById("mainView").classList.remove("hidden");
+            }
+
+            // ==========================================
+            // BUILT-IN VERTICAL MANGA READER
+            // ==========================================
+            function renderReaderContent() {
+                try {
+                    const work = WORKS.find(function (w) { return w.id === currentReaderWorkId; });
+                    if (!work) return;
+                    const chapters = getMangaChapters(work);
+                    if (currentReaderChapterIdx < 0) currentReaderChapterIdx = 0;
+                    if (currentReaderChapterIdx >= chapters.length) currentReaderChapterIdx = chapters.length - 1;
+                    const chapter = chapters[currentReaderChapterIdx];
+
+                    document.getElementById("readerTitle").textContent = work.title + " — Cap. " + chapter.number;
+                    const selectEl = document.getElementById("readerChapterSelect");
+                    selectEl.innerHTML = chapters.map(function (ch, idx) {
+                        return '<option value="' + idx + '"' + (idx === currentReaderChapterIdx ? " selected" : "") + '>Cap. ' + ch.number + '</option>';
+                    }).join("");
+
+                    const isFirst = currentReaderChapterIdx <= 0;
+                    const isLast = currentReaderChapterIdx >= chapters.length - 1;
+                    ["readerPrevBtn", "readerPrevBottomBtn"].forEach(function (id) { document.getElementById(id).disabled = isFirst; });
+                    ["readerNextBtn", "readerNextBottomBtn"].forEach(function (id) { document.getElementById(id).disabled = isLast; });
+
+                    const pages = Array.isArray(chapter.pages) && chapter.pages.length > 0 ? chapter.pages : ["", "", ""];
+                    document.getElementById("readerPagesContainer").innerHTML = pages.map(function (pageUrl, idx) {
+                        const pageNum = idx + 1;
+                        if (pageUrl && pageUrl.trim() !== "") {
+                            return '<div class="bg-rv-surface rounded-xl overflow-hidden border border-rv-border"><img src="' + escapeHtml(pageUrl) + '" alt="Página ' + pageNum + '" class="w-full h-auto block" loading="lazy" /></div>';
+                        }
+                        return (
+                            '<div class="bg-rv-surface border border-rv-border rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3 aspect-[3/4]">' +
+                                '<svg class="w-14 h-14 text-zinc-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>' +
+                                '<p class="text-sm font-bold text-white">' + escapeHtml(work.title) + ' — Cap. ' + chapter.number + ' (Página ' + pageNum + ')</p>' +
+                                '<p class="text-xs text-zinc-400 max-w-sm">Leitor vertical pronto para receber URLs reais de imagens via <code>capitulos.json</code> ou no array <code>chapters</code>.</p>' +
+                            '</div>'
+                        );
+                    }).join("");
+
+                    document.getElementById("readerScrollArea").scrollTop = 0;
+                } catch (e) {}
+            }
+
+            function openMangaReader(workId, chapterIdx) {
+                const work = WORKS.find(function (w) { return w.id === Number(workId); });
+                if (!work) return;
+                const chapters = getMangaChapters(work);
+                if (chapters.length === 0) {
+                    showToast("Nenhum capítulo disponível ainda.");
+                    return;
+                }
+                currentReaderWorkId = Number(workId);
+                currentReaderChapterIdx = typeof chapterIdx === "number" ? chapterIdx : 0;
+                document.getElementById("mangaReaderModal").classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+                renderReaderContent();
+            }
+
+            function closeMangaReader() {
+                document.getElementById("mangaReaderModal").classList.add("hidden");
+                document.body.style.overflow = "";
+            }
+
+            // ==========================================
+            // LIVE SEARCH DROPDOWN
+            // ==========================================
+            function closeSearchDropdown() {
+                const dd = document.getElementById("searchDropdown");
+                if (dd) dd.classList.add("hidden");
+            }
+
+            function handleSearch(query) {
+                const dd = document.getElementById("searchDropdown");
+                const q = query.trim().toLowerCase();
+                if (q.length < 1) {
+                    closeSearchDropdown();
+                    return;
+                }
+                const matches = WORKS.filter(function (w) {
+                    return w.title.toLowerCase().indexOf(q) !== -1 || w.genre.toLowerCase().indexOf(q) !== -1;
+                }).slice(0, 6);
+
+                if (matches.length === 0) {
+                    dd.innerHTML = '<div class="px-4 py-3 text-xs text-zinc-400">Nenhum resultado para "' + escapeHtml(query) + '".</div>';
+                } else {
+                    dd.innerHTML = matches.map(function (w) {
+                        return (
+                            '<button type="button" data-action="open-work" data-id="' + w.id + '" class="w-full px-3.5 py-2 text-left hover:bg-rv-card flex items-center justify-between gap-2.5 border-b border-rv-border/50 transition-colors">' +
+                                '<div class="flex items-center gap-2.5 min-w-0">' +
+                                    '<div class="w-8 h-10 rounded-md overflow-hidden bg-gradient-to-br ' + escapeHtml(w.gradient) + ' shrink-0">' +
+                                        (w.image ? '<img src="' + escapeHtml(w.image) + '" alt="' + escapeHtml(w.title) + '" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display=\'none\'" />' : '') +
+                                    '</div>' +
+                                    '<span class="text-xs sm:text-sm font-semibold text-white truncate">' + escapeHtml(w.title) + '</span>' +
+                                '</div>' +
+                                '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rv-crimson/20 text-rv-crimsonLight shrink-0">' + escapeHtml(w.type) + '</span>' +
+                            '</button>'
+                        );
+                    }).join("");
+                }
+                dd.classList.remove("hidden");
+            }
+
+            // ==========================================
+            // TABS
+            // ==========================================
+            function setActiveTab(tab) {
+                goHome();
+                document.querySelectorAll(".nav-tab").forEach(function (btn) {
+                    const active = btn.getAttribute("data-tab") === tab;
+                    btn.className = "nav-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors " +
+                        (active ? "bg-rv-crimson text-white" : "text-zinc-400 hover:text-white hover:bg-rv-surface");
+                });
+
+                if (tab === "inicio") {
+                    filterType = "Todos";
+                    onlyFavorites = false;
+                    renderCatalog();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (tab === "animes") {
+                    filterType = "Anime";
+                    onlyFavorites = false;
+                    renderCatalog();
+                    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+                } else if (tab === "mangas") {
+                    filterType = "Mangá";
+                    onlyFavorites = false;
+                    renderCatalog();
+                    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+                } else {
+                    const el = document.getElementById(tab);
+                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+
+            // ==========================================
+            // BOOT & EVENT DELEGATION
+            // ==========================================
+            document.addEventListener("DOMContentLoaded", function () {
+                updateAuthButton();
+                loadExternalChaptersJson();
+                renderCatalog();
+                renderCalendar();
+                renderCuriosities();
+                renderCommunity();
+
+                document.addEventListener("click", function (e) {
+                    const el = e.target.closest("[data-action]");
+                    if (!el) {
+                        if (!e.target.closest("#searchInput") && !e.target.closest("#searchDropdown")) closeSearchDropdown();
+                        return;
+                    }
+                    const action = el.getAttribute("data-action");
+                    const id = el.getAttribute("data-id");
+
+                    if (action === "go-home") { goHome(); }
+                    else if (action === "nav-tab") { setActiveTab(el.getAttribute("data-tab") || "inicio"); }
+                    else if (action === "open-work" && id) { closeSearchDropdown(); openWorkDetail(id); }
+                    else if (action === "toggle-fav" && id) {
+                        e.stopPropagation();
+                        const numId = Number(id);
+                        const idx = favorites.indexOf(numId);
+                        if (idx === -1) { favorites.push(numId); showToast("Salvo nos favoritos!"); }
+                        else { favorites.splice(idx, 1); showToast("Removido dos favoritos."); }
+                        safeSet("rv_favorites", favorites);
+                        renderCatalog();
+                        if (currentWorkId === numId) openWorkDetail(numId);
+                    }
+                    else if (action === "share-work") {
+                        copyText(window.location.href, "Link de \"" + (el.getAttribute("data-title") || "RoninVerse") + "\" copiado!");
+                    }
+                    else if (action === "toggle-favorites-filter") {
+                        onlyFavorites = !onlyFavorites;
+                        goHome();
+                        renderCatalog();
+                        document.getElementById("favoritesFilterBtn").classList.toggle("text-rv-crimsonLight", onlyFavorites);
+                    }
+                    else if (action === "calendar-day") {
+                        activeCalendarDay = el.getAttribute("data-day") || "Todos";
+                        renderCalendar();
+                    }
+                    else if (action === "like-curiosity" && id) {
+                        likedCuriosities[id] = !likedCuriosities[id];
+                        safeSet("rv_liked_curiosities", likedCuriosities);
+                        renderCuriosities();
+                    }
+                    else if (action === "like-post" && id) {
+                        likedPosts[id] = !likedPosts[id];
+                        safeSet("rv_liked_posts", likedPosts);
+                        renderCommunity();
+                    }
+                    else if (action === "open-modal") { openModal(el.getAttribute("data-modal")); }
+                    else if (action === "close-modal") { closeModal(el.getAttribute("data-modal")); }
+                    else if (action === "copy-pix") { copyText("anjinhobh429@gmail.com", "Chave Pix copiada: anjinhobh429@gmail.com"); }
+                    else if (action === "auth-header") {
+                        if (currentUser) {
+                            currentUser = null;
+                            safeSet("rv_user", null);
+                            updateAuthButton();
+                            showToast("Você saiu da conta.");
+                        } else {
+                            openModal("authModal");
+                        }
+                    }
+                    else if (action === "open-reader" && id) { openMangaReader(id, 0); }
+                    else if (action === "open-reader-chapter" && id) {
+                        openMangaReader(id, Number(el.getAttribute("data-chapter-idx")) || 0);
+                    }
+                    else if (action === "chapter-mode") {
+                        chapterViewMode = el.getAttribute("data-mode") || "grid";
+                        if (currentWorkId) openWorkDetail(currentWorkId);
+                    }
+                    else if (action === "close-reader") { closeMangaReader(); }
+                    else if (action === "reader-prev" && currentReaderChapterIdx > 0) {
+                        currentReaderChapterIdx -= 1;
+                        renderReaderContent();
+                    }
+                    else if (action === "reader-next") {
+                        const work = WORKS.find(function (w) { return w.id === currentReaderWorkId; });
+                        if (work && currentReaderChapterIdx < getMangaChapters(work).length - 1) {
+                            currentReaderChapterIdx += 1;
+                            renderReaderContent();
+                        }
+                    }
+                });
+
+                document.addEventListener("input", function (e) {
+                    if (e.target && e.target.id === "chapterSearchInput" && currentWorkId) {
+                        chapterSearchQuery = e.target.value || "";
+                        const work = WORKS.find(function (w) { return w.id === currentWorkId; });
+                        if (work) renderMangaChaptersSection(work);
+                    }
+                });
+
+                document.addEventListener("submit", function (e) {
+                    const form = e.target;
+                    if (!form) return;
+                    if (form.id === "communityForm") {
+                        e.preventDefault();
+                        const input = document.getElementById("communityInput");
+                        const text = input.value.trim();
+                        if (!text) return;
+                        communityPosts.unshift({
+                            id: "post-" + Date.now(),
+                            author: (currentUser && currentUser.name) ? currentUser.name : "Visitante",
+                            text: text,
+                            createdAt: "Agora"
+                        });
+                        safeSet("rv_community_posts", communityPosts);
+                        input.value = "";
+                        renderCommunity();
+                        showToast("Publicado no mural!");
+                    } else if (form.id === "authForm") {
+                        e.preventDefault();
+                        const input = document.getElementById("authNameInput");
+                        const name = input.value.trim();
+                        if (!name) return;
+                        currentUser = { name: name };
+                        safeSet("rv_user", currentUser);
+                        updateAuthButton();
+                        closeModal("authModal");
+                        input.value = "";
+                        showToast("Bem-vindo, " + name + "!");
+                    } else if (form.id === "bugForm") {
+                        e.preventDefault();
+                        document.getElementById("bugDescription").value = "";
+                        closeModal("bugModal");
+                        showToast("Relatório enviado! Obrigado.");
+                    }
+                });
+
+                document.getElementById("searchInput").addEventListener("input", function () { handleSearch(this.value); });
+                document.getElementById("genreSelect").addEventListener("change", function () {
+                    filterGenre = this.value;
+                    renderCatalog();
+                });
+                document.getElementById("readerChapterSelect").addEventListener("change", function () {
+                    currentReaderChapterIdx = Number(this.value) || 0;
+                    renderReaderContent();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
