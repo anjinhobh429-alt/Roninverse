@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark scroll-smooth">
 <head>
-  <meta name="google-adsense-account" content="ca-pub-3880219401829928">
+<meta name="google-adsense-account" content="ca-pub-3880219401829928">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RoninVerse - Catálogo de Mangás, Manhwas e Manhuas</title>
@@ -9,43 +9,111 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script>
+// Aplica o tema salvo antes da primeira renderização para evitar flash
+(function () {
+  try {
+    var t = localStorage.getItem('rv_theme');
+    if (t === 'light') document.documentElement.classList.remove('dark');
+  } catch (e) {}
+})();
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config = { darkMode: 'class', theme: { extend: {
-  fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-  colors: { obsidian: '#0b0b11', panel: '#12121b', crimson: '#e6243d', edge: '#27272a' } } } };
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      colors: {
+        obsidian: '#0b0b11',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
+        crimson: '#e6243d',
+        edge: 'rgb(var(--edge) / <alpha-value>)'
+      }
+    }
+  }
+};
 </script>
 <style>
-  <meta name="google-adsense-account" content="ca-pub-3880219401829928">
-body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
-.custom-scroll::-webkit-scrollbar { height:6px; width:6px; }
-.custom-scroll::-webkit-scrollbar-thumb { background:rgba(255,255,255,.16); border-radius:9999px; }
-.clamp3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-.clamp1 { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
-.clamp2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.skel { background:linear-gradient(90deg,#12121b,#1b1b27,#12121b); background-size:200% 100%; animation:sk 1.2s infinite; }
-@keyframes sk { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+:root { --panel: 18 18 27; --edge: 39 39 42; }
+html:not(.dark) { --panel: 255 255 255; --edge: 212 212 216; }
+body { background: #0b0b11; color: #f4f4f8; overflow-x: hidden; }
+.custom-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .16); border-radius: 9999px; }
+.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+.clamp1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+.skel { background: linear-gradient(90deg, #12121b, #1b1b27, #12121b); background-size: 200% 100%; animation: sk 1.2s infinite; }
+html { color-scheme: dark; }
+html:not(.dark) { color-scheme: light; }
+html:not(.dark) body { background: #f4f4f8; color: #18181b; }
+html:not(.dark) .bg-\[\#0b0b11\] { background-color: #f4f4f8 !important; }
+html:not(.dark) .bg-\[\#0b0b11\]\/95 { background-color: rgba(244, 244, 248, .95) !important; }
+html:not(.dark) .bg-\[\#0f0f17\] { background-color: #ececf2 !important; }
+html:not(.dark) .text-white { color: #18181b; }
+html:not(.dark) .bg-crimson,
+html:not(.dark) .bg-crimson .text-white,
+html:not(.dark) [class*="bg-black/"],
+html:not(.dark) [class*="bg-black/"] .text-white { color: #fff; }
+html:not(.dark) .text-zinc-200, html:not(.dark) .text-zinc-300 { color: #3f3f46; }
+html:not(.dark) .text-zinc-400 { color: #52525b; }
+html:not(.dark) .text-zinc-500 { color: #71717a; }
+html:not(.dark) .text-zinc-600, html:not(.dark) .text-zinc-700 { color: #a1a1aa; }
+html:not(.dark) .bg-white\/5 { background-color: rgba(0, 0, 0, .05); }
+html:not(.dark) .bg-white\/10, html:not(.dark) .hover\:bg-white\/10:hover { background-color: rgba(0, 0, 0, .08); }
+html:not(.dark) .hover\:bg-white\/20:hover { background-color: rgba(0, 0, 0, .14); }
+html:not(.dark) .hover\:text-white:hover { color: #18181b; }
+html:not(.dark) .bg-crimson.hover\:text-white:hover { color: #fff; }
+html:not(.dark) .custom-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .25); }
+html:not(.dark) .skel { background: linear-gradient(90deg, #e4e4e9, #f1f1f5, #e4e4e9); background-size: 200% 100%; }
+html:not(.dark) .bg-crimson\/15, html:not(.dark) .bg-crimson\/10 { background-color: rgba(230, 36, 61, .1); }
+html:not(.dark) input, html:not(.dark) select, html:not(.dark) textarea { color: #18181b; }
+html:not(.dark) .shadow-2xl { box-shadow: 0 20px 40px rgba(0, 0, 0, .18); }
+.theme-ico-sun { display: none; }
+html:not(.dark) .theme-ico-sun { display: block; }
+html:not(.dark) .theme-ico-moon { display: none; }
+@keyframes sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crimson selection:text-white">
 
+<!-- Cabeçalho fixo -->
 <header class="sticky top-0 z-40 bg-[#0b0b11]/95 backdrop-blur border-b border-edge">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
     <div class="flex items-center gap-6 min-w-0">
-      <button type="button" onclick="go('home')" class="shrink-0"><span class="text-lg sm:text-xl font-black tracking-tight text-crimson uppercase">RONINVERSE</span></button>
+      <button type="button" onclick="go('home')" class="shrink-0">
+        <span class="text-lg sm:text-xl font-black tracking-tight text-crimson uppercase">RONINVERSE</span>
+      </button>
       <nav class="hidden md:flex items-center gap-1 text-sm font-semibold" id="navDesktop"></nav>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <button type="button" onclick="randomPick()" class="px-3 py-2 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-xs sm:text-sm font-bold text-zinc-200 transition">&#127922; Surpreenda-me</button>
+      <button type="button" onclick="randomPick()" class="px-3 py-2 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-xs sm:text-sm font-bold text-zinc-200 transition">
+        &#127922; Surpreenda-me
+      </button>
+      <button type="button" id="themeBtn" onclick="toggleTheme()" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro" class="p-2.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-zinc-200 transition">
+        <svg class="theme-ico-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+        </svg>
+        <svg class="theme-ico-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      </button>
+      <button type="button" id="userBtn" onclick="openAuth()" aria-label="Entrar ou criar conta" title="Entrar / Criar conta" class="min-w-[2.5rem] h-10 px-2 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-zinc-200 text-xs font-black transition flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 21a8 8 0 0116 0"/></svg>
+      </button>
       <button type="button" onclick="focusSearch()" aria-label="Buscar" class="p-2.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-zinc-200 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
       </button>
     </div>
   </div>
   <div class="flex md:hidden items-center gap-1.5 px-4 pb-2.5 overflow-x-auto custom-scroll text-xs font-semibold" id="navMobile"></div>
 </header>
 
-<!-- Faixa discreta de aviso de atualização semanal -->
+<!-- Aviso de atualização semanal -->
 <div class="bg-[#0f0f17] border-b border-edge/80">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-center gap-2 text-xs text-zinc-300">
     <svg class="w-3.5 h-3.5 text-crimson shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -55,16 +123,16 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
   </div>
 </div>
 
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-  <section id="view-home" class="space-y-10">
+<!-- Telas principais -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 min-w-0">
+  <section id="view-home" class="space-y-10 min-w-0">
     <div id="hero" class="relative rounded-2xl overflow-hidden border border-edge bg-panel min-h-[340px]"></div>
-    <div id="continueBox"></div>
-    <!-- Espaço discreto de anúncio na Home -->
+    <div id="continueBox" class="min-w-0"></div>
     <div id="adSlotHome"></div>
-    <div id="shelves" class="space-y-10"></div>
+    <div id="shelves" class="space-y-10 min-w-0"></div>
   </section>
 
-  <section id="view-catalog" class="hidden space-y-6">
+  <section id="view-catalog" class="hidden space-y-6 min-w-0">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
       <div>
         <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Catálogo completo</h1>
@@ -73,47 +141,134 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
       <p id="catInfo" class="text-sm font-semibold text-zinc-300"></p>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 bg-panel border border-edge rounded-2xl p-4">
-      <input id="fQ" type="search" placeholder="Buscar obra..." oninput="debounceCat()" class="col-span-2 lg:col-span-1 bg-[#0b0b11] border border-edge rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-crimson focus:outline-none" />
+      <div class="relative col-span-2 lg:col-span-1">
+        <input id="fQ" type="search" autocomplete="off" placeholder="Buscar obra..." oninput="onSearchInput()" onfocus="reopenSuggest()" class="w-full bg-[#0b0b11] border border-edge rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-crimson focus:outline-none" />
+        <div id="searchSuggest" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl bg-panel border border-edge shadow-2xl max-h-72 overflow-y-auto custom-scroll divide-y divide-edge/60"></div>
+      </div>
       <select id="fCountry" onchange="resetCat()" class="bg-[#0b0b11] border border-edge rounded-xl px-3 py-2.5 text-sm text-white focus:border-crimson focus:outline-none">
-        <option value="">Todos os tipos</option><option value="JP">Mangá (Japão)</option><option value="KR">Manhwa (Coreia)</option><option value="CN">Manhua (China)</option>
+        <option value="">Todos os tipos</option>
+        <option value="JP">Mangá (Japão)</option>
+        <option value="KR">Manhwa (Coreia)</option>
+        <option value="CN">Manhua (China)</option>
       </select>
       <select id="fGenre" onchange="resetCat()" class="bg-[#0b0b11] border border-edge rounded-xl px-3 py-2.5 text-sm text-white focus:border-crimson focus:outline-none"></select>
       <select id="fStatus" onchange="resetCat()" class="bg-[#0b0b11] border border-edge rounded-xl px-3 py-2.5 text-sm text-white focus:border-crimson focus:outline-none">
-        <option value="">Qualquer status</option><option value="RELEASING">Em andamento</option><option value="FINISHED">Completo</option><option value="HIATUS">Em hiato</option>
+        <option value="">Qualquer status</option>
+        <option value="RELEASING">Em andamento</option>
+        <option value="FINISHED">Completo</option>
+        <option value="HIATUS">Em hiato</option>
       </select>
       <select id="fSort" onchange="resetCat()" class="bg-[#0b0b11] border border-edge rounded-xl px-3 py-2.5 text-sm text-white focus:border-crimson focus:outline-none">
-        <option value="POPULARITY_DESC">Mais populares</option><option value="SCORE_DESC">Melhor nota</option><option value="TRENDING_DESC">Em alta</option><option value="START_DATE_DESC">Mais recentes</option><option value="TITLE_ROMAJI">A–Z</option>
+        <option value="POPULARITY_DESC">Mais populares</option>
+        <option value="SCORE_DESC">Melhor nota</option>
+        <option value="TRENDING_DESC">Em alta</option>
+        <option value="START_DATE_DESC">Mais recentes</option>
+        <option value="TITLE_ROMAJI">A–Z</option>
       </select>
     </div>
-    <div id="catGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+    <div id="catGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 min-w-0"></div>
     <div id="catPager" class="flex items-center justify-center gap-3 pt-2"></div>
   </section>
 
-  <section id="view-favorites" class="hidden space-y-6">
+  <section id="view-favorites" class="hidden space-y-6 min-w-0">
     <div>
       <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Favoritos &amp; Meu Progresso</h1>
       <p class="text-sm text-zinc-400 mt-1">Obras salvas e o capítulo em que você parou, guardados no seu navegador.</p>
     </div>
-    <div id="favGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+    <div id="favGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 min-w-0"></div>
   </section>
 
-  <section id="view-adult" class="hidden space-y-6">
+  <section id="view-adult" class="hidden space-y-6 min-w-0">
     <div>
       <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Seção +18</h1>
       <p class="text-sm text-zinc-400 mt-1">Obras maduras: terror, violência e temas pesados. Os links levam às lojas oficiais brasileiras, onde você confere se há edição traduzida.</p>
     </div>
     <div id="adultChips" class="flex flex-wrap gap-2"></div>
-    <div id="adultGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+    <div id="adultGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 min-w-0"></div>
     <div id="adultPager" class="flex items-center justify-center gap-3 pt-2"></div>
   </section>
 
-  <section id="view-detail" class="hidden space-y-6">
+
+  <section id="view-suggest" class="hidden space-y-6 min-w-0">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Sugestões &amp; Parcerias</h1>
+      <p class="text-sm text-zinc-400 mt-1">Ajude o RoninVerse a crescer.</p>
+    </div>
+    <div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4 text-sm text-zinc-300 leading-relaxed">
+      <h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Quem faz o site</h2>
+      <p>O RoninVerse é um projeto independente, criado e mantido por <strong class="text-white">uma única pessoa</strong>. Por isso, toda ajuda, ideia e feedback faz muita diferença.</p>
+      <p>Hoje o site funciona como catálogo e leva às plataformas oficiais. Estou aprendendo a criar a leitura de obras direto aqui, como fazem alguns sites de leitura. Quando estiver pronta, ela será usada <strong class="text-white">somente para obras enviadas ou autorizadas pelos próprios criadores</strong>.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-panel border border-edge rounded-2xl p-5 space-y-2">
+        <h3 class="font-black text-white">Sugestões de melhoria</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Encontrou um erro, um link que não leva à obra certa ou tem uma ideia de novo recurso? Conte para mim.</p>
+      </div>
+      <div class="bg-panel border border-edge rounded-2xl p-5 space-y-2">
+        <h3 class="font-black text-white">Parcerias com criadores</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Você é autor(a) e quer que a sua obra seja lida aqui? Me envie o material (link, PDF ou imagens dos capítulos) e, com a sua autorização, eu publico no RoninVerse para outras pessoas lerem, sempre com os seus créditos.</p>
+      </div>
+      <div class="bg-panel border border-edge rounded-2xl p-5 space-y-2">
+        <h3 class="font-black text-white">Outros contatos</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Editoras, projetos independentes ou qualquer outra proposta: mande uma mensagem e conversamos.</p>
+      </div>
+    </div>
+    <div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Como participar</h2>
+      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-zinc-300">
+        <li>Envie um e-mail para <strong class="text-white">anjinhobh96@gmail.com</strong>.</li>
+        <li>Explique se é uma sugestão, um problema ou uma proposta de parceria.</li>
+        <li>Se for parceria, mande o nome da obra, a sinopse, o seu nome ou pseudônimo para os créditos e o material dos capítulos (link, PDF ou imagens).</li>
+        <li>Eu respondo por e-mail, a gente combina os detalhes e eu publico a obra no site para qualquer pessoa ler.</li>
+      </ol>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anjinhobh96@gmail.com&su=Sugest%C3%A3o%20ou%20parceria%20-%20RoninVerse" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white text-center transition">Enviar e-mail pelo Gmail</a>
+        <a href="mailto:anjinhobh96@gmail.com?subject=Sugest%C3%A3o%20ou%20parceria%20-%20RoninVerse" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold text-white text-center transition">Abrir app de e-mail</a>
+        <button type="button" onclick="copySuggestEmail()" class="px-5 py-3 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-sm font-bold text-zinc-200 transition">Copiar e-mail</button>
+      </div>
+      <p id="copyHint" class="text-xs text-emerald-400 min-h-[1rem]"></p>
+    </div>
+    <button type="button" onclick="go('home')" class="px-4 py-2 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-sm font-bold text-zinc-200 transition">&larr; Voltar ao início</button>
+  </section>
+
+  <section id="view-detail" class="hidden space-y-6 min-w-0">
     <button type="button" onclick="goBack()" class="px-4 py-2 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-sm font-bold text-zinc-200 transition">&larr; Voltar</button>
-    <div id="detailBox" class="space-y-6"></div>
+    <div id="detailBox" class="space-y-6 min-w-0"></div>
   </section>
 </main>
 
-<footer class="border-t border-edge bg-[#0b0b11] mt-12">
+<!-- Barra inferior de estatísticas -->
+<section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+  <div id="catalogCounter" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="rounded-xl bg-panel border border-edge px-3.5 py-3 text-center">
+      <p class="text-[11px] text-zinc-400">Total de Obras</p>
+      <p class="text-sm sm:text-base font-black text-white mt-0.5">...</p>
+    </div>
+    <div class="rounded-xl bg-panel border border-edge px-3.5 py-3 text-center">
+      <p class="text-[11px] text-zinc-400">Total de Animes</p>
+      <p class="text-sm sm:text-base font-black text-white mt-0.5">...</p>
+    </div>
+    <div class="rounded-xl bg-panel border border-edge px-3.5 py-3 text-center">
+      <p class="text-[11px] text-zinc-400">Manhwas</p>
+      <p class="text-sm sm:text-base font-black text-white mt-0.5">...</p>
+    </div>
+    <div class="rounded-xl bg-panel border border-edge px-3.5 py-3 text-center">
+      <p class="text-[11px] text-zinc-400">Manhuas</p>
+      <p class="text-sm sm:text-base font-black text-white mt-0.5">...</p>
+    </div>
+    <div class="rounded-xl bg-panel border border-edge px-3.5 py-3 text-center">
+      <p class="text-[11px] text-zinc-400">Atualização</p>
+      <p class="text-sm sm:text-base font-black text-crimson mt-0.5">Semanal</p>
+    </div>
+    <div class="rounded-xl bg-panel border border-edge px-3.5 py-3 text-center">
+      <p class="text-[11px] text-zinc-400">Modo</p>
+      <p class="text-sm sm:text-base font-black text-white mt-0.5">Oficial</p>
+    </div>
+  </div>
+</section>
+
+<!-- Rodapé com crédito de criador solo -->
+<footer class="border-t border-edge bg-[#0b0b11] mt-8">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
     <div class="space-y-2.5">
       <p class="text-lg font-black text-crimson uppercase tracking-tight">RONINVERSE</p>
@@ -127,6 +282,7 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
         <li><button type="button" onclick="go('catalog')" class="hover:text-white transition">Catálogo</button></li>
         <li><button type="button" onclick="go('favorites')" class="hover:text-white transition">Favoritos</button></li>
         <li><button type="button" onclick="go('adult')" class="hover:text-white transition">Seção +18</button></li>
+        <li><button type="button" onclick="go('suggest')" class="hover:text-white transition">Sugestão</button></li>
       </ul>
     </div>
     <div class="space-y-2">
@@ -136,7 +292,7 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
   </div>
 </footer>
 
-<!-- Modal de Boas-Vindas (apenas 1ª visita) -->
+<!-- Modal de Boas-Vindas (1ª visita) -->
 <div id="welcomeModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 items-center justify-center">
   <div class="w-full max-w-md rounded-2xl bg-panel border border-edge p-6 sm:p-7 shadow-2xl space-y-5 text-center">
     <span class="inline-flex px-3 py-1 rounded-full text-xs font-black bg-crimson/15 text-crimson border border-crimson/30 uppercase tracking-wider">RoninVerse</span>
@@ -150,7 +306,7 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
   </div>
 </div>
 
-<!-- Modal de confirmação de idade (+18) -->
+<!-- Gate +18 -->
 <div id="gate" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm p-4 items-center justify-center">
   <div class="w-full max-w-sm rounded-2xl bg-panel border border-edge p-6 shadow-2xl space-y-5 text-center">
     <span class="inline-flex px-3 py-1 rounded-full text-xs font-black bg-crimson/15 text-crimson border border-crimson/30">+18</span>
@@ -163,7 +319,47 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
   </div>
 </div>
 
-<!-- Message box modal (substitui alert nativo) -->
+<!-- Modal de confirmação de sugestão -->
+<div id="suggestModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 items-center justify-center">
+  <div class="w-full max-w-sm rounded-2xl bg-panel border border-edge p-6 shadow-2xl space-y-4 text-center">
+    <h2 class="text-xl font-black text-white">Enviar sugestão?</h2>
+    <p class="text-sm text-zinc-300 leading-relaxed">Você será levado a uma página que explica como enviar sugestões, melhorias ou propostas de parceria. Deseja continuar?</p>
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="closeSuggestConfirm()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold text-white transition">Cancelar</button>
+      <button type="button" onclick="confirmSuggest()" class="py-3 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de conta -->
+<div id="authModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 items-center justify-center">
+  <div class="w-full max-w-sm rounded-2xl bg-panel border border-edge p-6 shadow-2xl space-y-4">
+    <div class="flex items-start justify-between gap-3">
+      <h2 id="authTitle" class="text-xl font-black text-white">Entrar</h2>
+      <button type="button" onclick="closeAuth()" aria-label="Fechar" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+    </div>
+    <div id="authGuest" class="space-y-3">
+      <p id="authHint" class="text-xs text-zinc-400 leading-relaxed">Entre para comentar, responder, curtir e avaliar obras.</p>
+      <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+        <button type="button" id="tabLogin" onclick="authTab('login')" class="py-2 rounded-xl bg-crimson text-white">Entrar</button>
+        <button type="button" id="tabSignup" onclick="authTab('signup')" class="py-2 rounded-xl bg-white/5 border border-edge text-zinc-300">Criar conta</button>
+      </div>
+      <input id="aName" maxlength="24" autocomplete="nickname" placeholder="Apelido" class="hidden w-full rounded-xl bg-[#0b0b11] border border-edge px-3.5 py-2.5 text-sm text-white focus:border-crimson focus:outline-none" />
+      <input id="aEmail" type="email" autocomplete="email" placeholder="E-mail" class="w-full rounded-xl bg-[#0b0b11] border border-edge px-3.5 py-2.5 text-sm text-white focus:border-crimson focus:outline-none" />
+      <input id="aPass" type="password" autocomplete="current-password" placeholder="Senha (mín. 6 caracteres)" class="w-full rounded-xl bg-[#0b0b11] border border-edge px-3.5 py-2.5 text-sm text-white focus:border-crimson focus:outline-none" />
+      <p id="authErr" class="text-xs text-rose-400 min-h-[1rem]"></p>
+      <button type="button" id="authSubmit" onclick="submitAuth()" class="w-full py-3 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Entrar</button>
+    </div>
+    <div id="authUser" class="hidden space-y-3 text-center">
+      <p class="text-sm text-zinc-300">Conectado como</p>
+      <p id="authUserName" class="text-lg font-black text-white"></p>
+      <p id="authUserEmail" class="text-xs text-zinc-400"></p>
+      <button type="button" onclick="logout()" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold text-white transition">Sair</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de aviso -->
 <div id="msgModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-4 items-center justify-center">
   <div class="w-full max-w-sm rounded-2xl bg-panel border border-edge p-6 shadow-2xl space-y-4 text-center">
     <p id="msgText" class="text-sm text-zinc-200 leading-relaxed"></p>
@@ -172,21 +368,20 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
 </div>
 
 <script>
-// ============================ CONFIG ============================
 const API = 'https://graphql.anilist.co';
+const ADSENSE_CLIENT = 'ca-pub-3880219401829928';
 const GENRES = { Action:'Ação', Adventure:'Aventura', Comedy:'Comédia', Drama:'Drama', Fantasy:'Fantasia', Horror:'Terror', 'Mahou Shoujo':'Mahou Shoujo', Mecha:'Mecha', Music:'Música', Mystery:'Mistério', Psychological:'Psicológico', Romance:'Romance', 'Sci-Fi':'Ficção Científica', 'Slice of Life':'Cotidiano', Sports:'Esportes', Supernatural:'Sobrenatural', Thriller:'Suspense' };
 const STATUS = { FINISHED:'Completo', RELEASING:'Em andamento', NOT_YET_RELEASED:'Em breve', CANCELLED:'Cancelado', HIATUS:'Em hiato' };
 const F = 'fragment F on Media{id isAdult title{romaji english} coverImage{large color} averageScore chapters status format countryOfOrigin genres}';
 const FMT = 'format_in:[MANGA,ONE_SHOT]';
-const NAV = [['home','Início'],['catalog','Catálogo'],['favorites','Favoritos'],['adult','+18']];
+const NAV = [['home','Início'],['catalog','Catálogo'],['favorites','Favoritos'],['adult','+18'],['suggest','Sugestão']];
 const ADULT_CHIPS = [
   { label:'Terror', genre:'Horror' }, { label:'Psicológico', genre:'Psychological' },
   { label:'Seinen', tag:'Seinen' }, { label:'Gore', tag:'Gore' }, { label:'Suspense', genre:'Thriller' }
 ];
 const PLATFORMS = ['Panini', 'JBC', 'NewPOP', 'Amazon BR', 'WEBTOON', 'MANGA Plus'];
-const BR_OK = /(mangaplus|webtoons\.com|panini|editorajbc|newpop|amazon\.com\.br)/i;
+const BR_OK = /(mangaplus|webtoons\.com|panini|editorajbc|newpop|amazon\.com\.br|viz\.com|kmanga|comikey|tapas\.io|bookwalker|mangaplaza)/i;
 
-// ============================ STATE / STORAGE ============================
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const cache = new Map();
 function load(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
@@ -200,11 +395,122 @@ try { adultOk = sessionStorage.getItem('rv_adult_ok') === '1'; } catch (e) {}
 let view = 'home', prevView = 'home', detailId = null;
 let cat = { page: 1 }, adult = { page: 1, chip: 0 };
 let hero = { list: [], i: 0, timer: null };
-let commentSort = 'recent';
-let replyOpenIdx = null;
-let confirmDeleteKey = null;
+let commentSort = 'recent', replyOpenIdx = null, confirmDeleteKey = null;
 
-// ============================ HELPERS ============================
+function toggleTheme() {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('rv_theme', dark ? 'dark' : 'light'); } catch (e) {}
+}
+// ============================ MANGA MILLION ============================
+const MM_URL = 'https://mangamillion.shueisha.co.jp/pt-BR/manga-list';
+const MM_PT = ['Akane-banashi','Aoharaido','Assassination Classroom|Ansatsu Kyoushitsu','Astra Lost in Space|Kanata no Astra','Bakuman','Black Clover','Bleach','Blood Blockade Battlefront|Kekkai Sensen','Blue Box|Ao no Hako','Blue Exorcist|Ao no Exorcist','Boruto: Naruto Next Generations','Burn the Witch','Chainsaw Man','Claymore','Magilumiere Co. Ltd.|Maglumiere','Dandadan','Death Note','Demon Slayer: Kimetsu no Yaiba|Kimetsu no Yaiba','Dr. Stone','Food Wars!: Shokugeki no Soma|Shokugeki no Soma','Furi Fura','Gantz','Golden Kamuy','Haikyu!!|Haikyuu!!','Hell\'s Paradise: Jigokuraku|Jigokuraku','Honey Lemon Soda','Hunter x Hunter|Hunter x Hunter','JoJo\'s Bizarre Adventure Part 1: Phantom Blood|Phantom Blood','Jujutsu Kaisen','Kagurabachi','Kaguya-sama: Love is War|Kaguya-sama wa Kokuraseru','Kaiju No. 8|Kaijuu 8-gou','Kimi ni Todoke','Kuroko\'s Basketball|Kuroko no Basket','Look Back','Marriage Toxin','Mashle: Magic and Muscles|Mashle','Moriarty the Patriot|Yuukoku no Moriarty','My Hero Academia|Boku no Hero Academia','NANA','Naruto','Nisekoi','Takopi\'s Original Sin|Tadaima Takopi no Genzai','One Piece','One-Punch Man|ONE Punch-Man','Ore Monogatari!!','Oshi no Ko','Platinum End','Rurouni Kenshin','Sakamoto Days','Seraph of the End|Owari no Seraph','Spy x Family','Terra Formars','The Elusive Samurai|Nige Jouzu no Wakagimi','The Promised Neverland|Yakusoku no Neverland','Tokyo Ghoul','Tokyo Ghoul:re','Undead Unluck','Vigilante: Boku no Hero Academia Illegals|Vigilante: My Hero Academia Illegals','Yu Yu Hakusho|Yuu Yuu Hakusho','Yu-Gi-Oh!|Yu-Gi-Oh'];
+const mmNorm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const MM_SET = new Set(MM_PT.join('|').split('|').map(mmNorm));
+function mmLink(m) {
+  const names = [m.title && m.title.romaji, m.title && m.title.english].concat(m.synonyms || []);
+  if (!names.some(n => MM_SET.has(mmNorm(n)))) return '';
+  return '<a href="' + MM_URL + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-crimson/10 border border-crimson/40 hover:border-crimson transition"><span class="font-bold text-sm text-white">MANGA MILLION <span class="text-xs font-semibold text-zinc-300">(Shueisha &bull; grátis &bull; português)</span></span><span class="text-xs text-crimson font-bold">Abrir e procurar &rarr;</span></a>';
+}
+
+// ============================ SUGESTÕES ============================
+const SUGGEST_EMAIL = 'anjinhobh96@gmail.com';
+function openSuggestConfirm() { const m = document.getElementById('suggestModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeSuggestConfirm() { const m = document.getElementById('suggestModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function confirmSuggest() { closeSuggestConfirm(); show('suggest'); }
+function copySuggestEmail() {
+  const done = () => { const el = document.getElementById('copyHint'); if (el) el.textContent = 'E-mail copiado!'; };
+  try { navigator.clipboard.writeText(SUGGEST_EMAIL).then(done, done); } catch (e) { done(); }
+}
+
+// ============================ CONTA ============================
+let authMode = 'login';
+function getUsers() { return load('rv_users_v1', {}); }
+function currentUser() {
+  const em = load('rv_session_v1', null);
+  const u = em && getUsers()[em];
+  return u ? { email: em, name: u.name } : null;
+}
+async function hashPw(pw, salt) {
+  const data = salt + ':' + pw;
+  try {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) {}
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < data.length; i++) { const c = data.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 'f' + (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+}
+function updateUserBtn() {
+  const b = document.getElementById('userBtn'), u = currentUser();
+  if (!b) return;
+  if (u) { b.innerHTML = '<span class="w-6 h-6 rounded-full bg-crimson text-white flex items-center justify-center text-xs font-black">' + esc(u.name.charAt(0).toUpperCase()) + '</span>'; b.title = u.name; }
+  else { b.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 21a8 8 0 0116 0"/></svg>'; b.title = 'Entrar / Criar conta'; }
+}
+function authTab(mode) {
+  authMode = mode;
+  const su = mode === 'signup';
+  document.getElementById('aName').classList.toggle('hidden', !su);
+  document.getElementById('authTitle').textContent = su ? 'Criar conta' : 'Entrar';
+  document.getElementById('authSubmit').textContent = su ? 'Criar conta' : 'Entrar';
+  document.getElementById('aPass').autocomplete = su ? 'new-password' : 'current-password';
+  document.getElementById('tabLogin').className = 'py-2 rounded-xl ' + (su ? 'bg-white/5 border border-edge text-zinc-300' : 'bg-crimson text-white');
+  document.getElementById('tabSignup').className = 'py-2 rounded-xl ' + (su ? 'bg-crimson text-white' : 'bg-white/5 border border-edge text-zinc-300');
+  document.getElementById('authErr').textContent = '';
+}
+function openAuth(hint) {
+  const u = currentUser(), m = document.getElementById('authModal');
+  document.getElementById('authGuest').classList.toggle('hidden', !!u);
+  document.getElementById('authUser').classList.toggle('hidden', !u);
+  if (u) {
+    document.getElementById('authTitle').textContent = 'Minha conta';
+    document.getElementById('authUserName').textContent = u.name;
+    document.getElementById('authUserEmail').textContent = u.email;
+  } else {
+    authTab('login');
+    document.getElementById('authHint').textContent = hint || 'Entre para comentar, responder, curtir e avaliar obras.';
+  }
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeAuth() { const m = document.getElementById('authModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function requireLogin() {
+  if (currentUser()) return true;
+  openAuth('Você precisa estar conectado para interagir.');
+  return false;
+}
+async function submitAuth() {
+  const err = document.getElementById('authErr');
+  const email = document.getElementById('aEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('aPass').value;
+  const name = document.getElementById('aName').value.trim();
+  err.textContent = '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Digite um e-mail válido.'; return; }
+  if (pass.length < 6) { err.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+  const users = getUsers();
+  if (authMode === 'signup') {
+    if (name.length < 2) { err.textContent = 'Escolha um apelido com pelo menos 2 caracteres.'; return; }
+    if (users[email]) { err.textContent = 'Já existe uma conta com esse e-mail.'; return; }
+    const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    users[email] = { name, salt, hash: await hashPw(pass, salt), created: Date.now() };
+    save('rv_users_v1', users);
+  } else {
+    const u = users[email];
+    if (!u || u.hash !== await hashPw(pass, u.salt)) { err.textContent = 'E-mail ou senha incorretos.'; return; }
+  }
+  save('rv_session_v1', email);
+  document.getElementById('aPass').value = '';
+  closeAuth(); updateUserBtn();
+  if (view === 'detail' && detailId) openDetail(detailId);
+}
+function logout() {
+  try { localStorage.removeItem('rv_session_v1'); } catch (e) {}
+  closeAuth(); updateUserBtn();
+  if (view === 'detail' && detailId) openDetail(detailId);
+}
+
 function showMsg(txt) {
   const m = document.getElementById('msgModal');
   document.getElementById('msgText').textContent = txt;
@@ -228,10 +534,9 @@ function closeWelcome() {
   if (w) { w.classList.add('hidden'); w.classList.remove('flex'); }
 }
 function renderAdSlot(id, label) {
-  const title = label || 'Espaço reservado para anúncio — compatível com Google AdSense';
-  return '<div id="' + esc(id) + '" class="rounded-2xl border border-edge bg-[#0f0f17] px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">' +
+  return '<div id="' + esc(id) + '" data-ad-client="' + esc(ADSENSE_CLIENT) + '" class="rounded-2xl border border-edge bg-[#0f0f17] px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">' +
     '<span class="px-2 py-0.5 rounded bg-white/5 border border-edge text-[10px] font-bold tracking-widest text-zinc-400 uppercase shrink-0">PUBLICIDADE</span>' +
-    '<p class="text-xs text-zinc-400">' + esc(title) + '</p>' +
+    '<p class="text-xs text-zinc-400">' + esc(label || 'Espaço reservado para anúncio — compatível com Google AdSense') + '</p>' +
   '</div>';
 }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -242,31 +547,136 @@ function score(m) { return m.averageScore ? (m.averageScore / 10).toFixed(1) : '
 function cleanDesc(d) { return String(d || '').replace(/~!.*?!~/gs, '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim(); }
 function snap(m) { return { id: m.id, title: titleOf(m), cover: (m.coverImage && m.coverImage.large) || '', color: (m.coverImage && m.coverImage.color) || '', score: m.averageScore || 0, chapters: m.chapters || 0, type: typeOf(m) }; }
 
-async function gql(query, variables, tries) {
-  tries = tries || 0;
+const qHi = [], qLo = [];
+const inflight = new Map();
+const GAP = 700;
+let pumping = false, nextAt = 0;
+function enqueue(fn, low) {
+  return new Promise((res, rej) => { (low ? qLo : qHi).push({ fn, res, rej }); pump(); });
+}
+async function pump() {
+  if (pumping) return;
+  pumping = true;
+  while (qHi.length || qLo.length) {
+    const t = (qHi.length ? qHi : qLo).shift();
+    const w = nextAt - Date.now();
+    if (w > 0) await sleep(w);
+    try { t.res(await t.fn()); } catch (e) { t.rej(e); }
+    nextAt = Date.now() + GAP;
+  }
+  pumping = false;
+}
+async function doFetch(query, variables, key) {
+  let lastErr;
+  for (let i = 0; i < 5; i++) {
+    try {
+      const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ query, variables: variables || {} }) });
+      if (res.status === 429) {
+        const ra = parseInt(res.headers.get('Retry-After'), 10);
+        await sleep(((ra > 0 && ra < 30) ? ra : 2 + i * 2) * 1000);
+        continue;
+      }
+      const j = await res.json();
+      if (res.status === 400 || (j.errors && !j.data)) { const er = new Error('Consulta inválida'); er.fatal = true; throw er; }
+      if (!res.ok || j.errors) throw new Error('Falha ao carregar dados');
+      cache.set(key, j.data);
+      return j.data;
+    } catch (e) {
+      if (e.fatal) throw e;
+      lastErr = e;
+      await sleep(1500 * (i + 1));
+    }
+  }
+  throw lastErr || new Error('Falha ao carregar dados');
+}
+function gql(query, variables, low) {
   const key = JSON.stringify([query, variables || {}]);
-  if (cache.has(key)) return cache.get(key);
-  const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ query, variables: variables || {} }) });
-  if (res.status === 429 && tries < 3) { await sleep(1500 * (tries + 1)); return gql(query, variables, tries + 1); }
-  const j = await res.json();
-  if (!res.ok || j.errors) throw new Error('Falha ao carregar dados');
-  cache.set(key, j.data);
-  return j.data;
+  if (cache.has(key)) return Promise.resolve(cache.get(key));
+  if (inflight.has(key)) return inflight.get(key);
+  const p = enqueue(() => doFetch(query, variables, key), low);
+  inflight.set(key, p);
+  const clear = () => inflight.delete(key);
+  p.then(clear, clear);
+  return p;
 }
 
-function skeletons(n) { return Array.from({ length: n }, () => '<div class="rounded-xl overflow-hidden border border-edge"><div class="skel aspect-[2/3]"></div><div class="p-3"><div class="skel h-4 rounded"></div></div></div>').join(''); }
+function renderCatalogCounter(data) {
+  const el = document.getElementById('catalogCounter');
+  if (!el || !data) return;
+  const fmt = n => (typeof n === 'number') ? n.toLocaleString('pt-BR') : String(n);
+  const cards = [
+    ['Total de Obras', fmt(data.mangaTotal), 'text-white'],
+    ['Total de Animes', fmt(data.animeTotal), 'text-white'],
+    ['Manhwas', fmt(data.manhwaTotal), 'text-white'],
+    ['Manhuas', fmt(data.manhuaTotal), 'text-white'],
+    ['Atualização', 'Semanal', 'text-crimson'],
+    ['Modo', 'Oficial', 'text-white']
+  ];
+  el.innerHTML = cards.map(([label, val, cls]) =>
+    '<div class="rounded-xl bg-panel border border-edge px-3.5 py-3 text-center">' +
+      '<p class="text-[11px] text-zinc-400">' + label + '</p>' +
+      '<p class="text-sm sm:text-base font-black ' + cls + ' mt-0.5">' + val + '</p>' +
+    '</div>'
+  ).join('');
+}
+
+async function exactTotal(args, isAnime) {
+  const d0 = await gql('query{Page(page:1,perPage:1){media(' + args + ',sort:ID_DESC){id}}}', null, true);
+  const top = d0.Page.media[0];
+  if (!top) return 0;
+  let pending = [[0, top.id + 1]], total = 0;
+  while (pending.length) {
+    const next = [];
+    for (let i = 0; i < pending.length; i += 8) {
+      const chunk = pending.slice(i, i + 8);
+      const q = 'query{' + chunk.map((r, k) => 'r' + k + ':Page(page:1,perPage:1){pageInfo{total}media(' + args + ',id_greater:' + r[0] + ',id_lesser:' + r[1] + '){id}}').join('') + '}';
+      const d = await gql(q, null, true);
+      chunk.forEach((r, k) => {
+        const t = (d['r' + k].pageInfo && d['r' + k].pageInfo.total) || 0;
+        if (t >= 5000 && r[1] - r[0] > 2) { const mid = Math.floor((r[0] + r[1]) / 2); next.push([r[0], mid + 1], [mid, r[1]]); }
+        else total += t;
+      });
+    }
+    pending = next;
+  }
+  return total;
+}
+async function loadCatalogCounts() {
+  const saved = load('rv_counts_v2', null);
+  const now = Date.now();
+  if (saved && saved.ts && (now - saved.ts) < 86400000 && ['mangaTotal','animeTotal','manhwaTotal','manhuaTotal'].every(k => typeof saved[k] === 'number' && saved[k] > 0)) { renderCatalogCounter(saved); return; }
+  const cur = { mangaTotal: '...', animeTotal: '...', manhwaTotal: '...', manhuaTotal: '...' };
+  renderCatalogCounter(cur);
+  const jobs = [
+    ['mangaTotal', 'type:MANGA,isAdult:false,' + FMT],
+    ['animeTotal', 'type:ANIME,isAdult:false'],
+    ['manhwaTotal', 'type:MANGA,isAdult:false,countryOfOrigin:KR'],
+    ['manhuaTotal', 'type:MANGA,isAdult:false,countryOfOrigin:CN']
+  ];
+  let ok = true;
+  for (const [k, args] of jobs) {
+    try { cur[k] = await exactTotal(args); }
+    catch (e) { ok = false; cur[k] = '5.000+'; }
+    renderCatalogCounter(cur);
+  }
+  if (ok) { cur.ts = now; save('rv_counts_v2', cur); }
+}
+
+function skeletons(n) { return Array.from({ length: n }, () => '<div class="rounded-xl overflow-hidden border border-edge min-w-0"><div class="skel aspect-[2/3]"></div><div class="p-3"><div class="skel h-4 rounded"></div></div></div>').join(''); }
 function errorBox(fn) { return '<div class="col-span-full rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400 space-y-3"><p>Não foi possível carregar agora (o AniList pode estar limitando acessos).</p><button type="button" onclick="' + fn + '" class="px-4 py-2 rounded-xl bg-crimson text-sm font-bold text-white">Tentar de novo</button></div>'; }
 
 function card(m, extra) {
   const c = m.coverImage || {};
-  return '<article onclick="openDetail(' + m.id + ')" class="group cursor-pointer rounded-xl bg-panel border border-edge hover:border-crimson/70 overflow-hidden transition flex flex-col">' +
-    '<div class="relative aspect-[2/3] w-full" style="background:' + esc(c.color || '#1e1b4b') + '">' +
+  return '<article onclick="openDetail(' + m.id + ')" class="group cursor-pointer rounded-xl bg-panel border border-edge hover:border-crimson/70 overflow-hidden transition flex flex-col min-w-0">' +
+    '<div class="relative aspect-[2/3] w-full overflow-hidden" style="background:' + esc(c.color || '#1e1b4b') + '">' +
       '<img src="' + esc(c.large || '') + '" alt="' + esc(titleOf(m)) + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'" />' +
-      '<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold uppercase text-white">' + typeOf(m) + '</span>' +
-      '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/75 text-[11px] font-bold text-amber-400">&#9733; ' + score(m) + '</span>' +
+      '<div class="absolute inset-x-0 top-0 p-2 flex items-start justify-between gap-1.5 z-10 pointer-events-none">' +
+        '<span class="px-2 py-0.5 rounded-md bg-black/80 text-[10px] font-bold uppercase tracking-wide text-white whitespace-nowrap shrink-0">' + typeOf(m) + '</span>' +
+        '<span class="px-2 py-0.5 rounded-md bg-black/80 text-[11px] font-bold text-amber-400 whitespace-nowrap shrink-0">&#9733; ' + score(m) + '</span>' +
+      '</div>' +
     '</div>' +
-    '<div class="p-3 space-y-1">' +
-      '<h3 class="text-sm font-bold text-white group-hover:text-crimson transition clamp2">' + esc(titleOf(m)) + '</h3>' +
+    '<div class="p-3 space-y-1 min-w-0">' +
+      '<h3 class="text-sm font-bold text-white group-hover:text-crimson transition clamp2 break-words">' + esc(titleOf(m)) + '</h3>' +
       '<p class="text-xs text-zinc-400 clamp1">' + (m.chapters ? m.chapters + ' caps • ' : '') + esc(STATUS[m.status] || '') + '</p>' +
       (extra || '') +
     '</div></article>';
@@ -275,7 +685,7 @@ function card(m, extra) {
 function snapCard(s) {
   const cap = (progress[s.id] && progress[s.id].cap) || 0;
   const pct = s.chapters ? Math.min(100, Math.round(cap / s.chapters * 100)) : 0;
-  return '<div class="space-y-2"><article onclick="openDetail(' + s.id + ')" class="cursor-pointer rounded-xl bg-panel border border-edge hover:border-crimson/70 overflow-hidden transition"><div class="relative aspect-[2/3]" style="background:' + esc(s.color || '#1e1b4b') + '"><img src="' + esc(s.cover) + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'" /><span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold uppercase text-white">' + esc(s.type) + '</span></div><div class="p-3"><h3 class="text-sm font-bold text-white clamp2">' + esc(s.title) + '</h3></div></article>' +
+  return '<div class="space-y-2 min-w-0"><article onclick="openDetail(' + s.id + ')" class="cursor-pointer rounded-xl bg-panel border border-edge hover:border-crimson/70 overflow-hidden transition min-w-0"><div class="relative aspect-[2/3] overflow-hidden" style="background:' + esc(s.color || '#1e1b4b') + '"><img src="' + esc(s.cover) + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'" /><div class="absolute inset-x-0 top-0 p-2 flex items-start justify-between gap-1.5 z-10 pointer-events-none"><span class="px-2 py-0.5 rounded-md bg-black/80 text-[10px] font-bold uppercase tracking-wide text-white whitespace-nowrap shrink-0">' + esc(s.type) + '</span></div></div><div class="p-3 min-w-0"><h3 class="text-sm font-bold text-white clamp2 break-words">' + esc(s.title) + '</h3></div></article>' +
     '<div class="rounded-xl bg-panel border border-edge p-2.5 text-xs space-y-1.5"><div class="flex justify-between text-zinc-300 font-semibold"><span>Cap. ' + cap + '</span><span>' + pct + '%</span></div><div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crimson" style="width:' + pct + '%"></div></div></div></div>';
 }
 
@@ -291,7 +701,6 @@ function platformUrl(name, title) {
   })[name];
 }
 
-// ============================ NAVIGATION ============================
 function renderNav() {
   const d = document.getElementById('navDesktop'), m = document.getElementById('navMobile');
   const mk = (cls) => NAV.map(n => '<button type="button" onclick="go(\'' + n[0] + '\')" class="' + cls + ' ' + (n[0] === view ? 'bg-crimson text-white' : 'text-zinc-300 hover:bg-white/10 hover:text-white') + '">' + n[1] + '</button>').join('');
@@ -300,11 +709,12 @@ function renderNav() {
 }
 function show(v) {
   view = v;
-  ['home','catalog','favorites','adult','detail'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
+  ['home','catalog','favorites','adult','detail','suggest'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
   renderNav();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function go(v) {
+  if (v === 'suggest') { openSuggestConfirm(); return; }
   if (v === 'adult' && !adultOk) { openGate(); return; }
   show(v);
   if (v === 'home') { loadHome(); renderContinue(); }
@@ -315,7 +725,6 @@ function go(v) {
 function goBack() { go(prevView === 'detail' ? 'home' : prevView); }
 function focusSearch() { go('catalog'); setTimeout(() => document.getElementById('fQ').focus(), 100); }
 
-// ============================ SURPREENDA-ME ============================
 async function randomPick() {
   try {
     const page = 1 + Math.floor(Math.random() * 400);
@@ -325,7 +734,6 @@ async function randomPick() {
   } catch (e) { showMsg('Não foi possível sortear agora. Tente de novo em instantes.'); }
 }
 
-// ============================ HOME ============================
 const SHELVES = [
   { k:'p', t:'MAIS POPULARES', s:'Os títulos mais lidos de todos os tempos', a:'sort:POPULARITY_DESC', dot:'text-amber-400' },
   { k:'s', t:'MELHOR AVALIADOS', s:'Obras com as maiores notas da comunidade', a:'sort:SCORE_DESC', dot:'text-emerald-400' },
@@ -339,20 +747,20 @@ const SHELVES = [
 function renderContinue() {
   const box = document.getElementById('continueBox');
   const items = Object.keys(progress).map(id => progress[id]).filter(p => p && p.cap > 0 && p.snap).slice(-5).reverse();
-  box.innerHTML = items.length ? '<section class="space-y-4"><div><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="text-crimson">&#9679;</span>CONTINUE LENDO</h2><p class="text-xs sm:text-sm text-zinc-400">De onde você parou</p></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">' + items.map(p => snapCard(p.snap)).join('') + '</div></section>' : '';
+  box.innerHTML = items.length ? '<section class="space-y-4 min-w-0"><div><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="text-crimson">&#9679;</span>CONTINUE LENDO</h2><p class="text-xs sm:text-sm text-zinc-400">De onde você parou</p></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 min-w-0">' + items.map(p => snapCard(p.snap)).join('') + '</div></section>' : '';
 }
 async function loadHome() {
   const box = document.getElementById('shelves');
   renderContinue();
   if (box.dataset.ok) { renderHero(); return; }
   document.getElementById('hero').innerHTML = '<div class="skel absolute inset-0"></div>';
-  box.innerHTML = SHELVES.map(s => '<section class="space-y-4"><div class="skel h-6 w-48 rounded"></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">' + skeletons(5) + '</div></section>').join('');
+  box.innerHTML = SHELVES.map(s => '<section class="space-y-4 min-w-0"><div class="skel h-6 w-48 rounded"></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 min-w-0">' + skeletons(5) + '</div></section>').join('');
   try {
     const q = 'query{h:Page(perPage:6){media(type:MANGA,isAdult:false,' + FMT + ',sort:TRENDING_DESC){...F bannerImage description(asHtml:false)}}' +
       SHELVES.map(s => s.k + ':Page(perPage:10){media(type:MANGA,isAdult:false,' + FMT + ',' + s.a + '){...F}}').join('') + '}' + F;
     const d = await gql(q);
     hero.list = d.h.media; hero.i = 0; renderHero();
-    box.innerHTML = SHELVES.map(s => '<section class="space-y-4"><div class="flex items-end justify-between gap-3"><div><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="' + s.dot + '">&#9679;</span>' + s.t + '</h2><p class="text-xs sm:text-sm text-zinc-400">' + s.s + '</p></div><button type="button" onclick="go(\'catalog\')" class="px-3.5 py-1.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-xs font-bold text-zinc-200 shrink-0">Ver mais</button></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">' + d[s.k].media.slice(0, 5).map(m => card(m)).join('') + '</div></section>').join('');
+    box.innerHTML = SHELVES.map(s => '<section class="space-y-4 min-w-0"><div class="flex items-end justify-between gap-3"><div class="min-w-0"><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="' + s.dot + '">&#9679;</span>' + s.t + '</h2><p class="text-xs sm:text-sm text-zinc-400">' + s.s + '</p></div><button type="button" onclick="go(\'catalog\')" class="px-3.5 py-1.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-xs font-bold text-zinc-200 shrink-0">Ver mais</button></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 min-w-0">' + d[s.k].media.slice(0, 5).map(m => card(m)).join('') + '</div></section>').join('');
     box.dataset.ok = '1';
   } catch (e) {
     document.getElementById('hero').innerHTML = '';
@@ -369,9 +777,9 @@ function renderHero() {
     '<div class="absolute inset-0 bg-gradient-to-r from-panel via-panel/90 to-panel/40"></div>' +
     '<div class="relative p-5 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-[190px_1fr] gap-6 items-center">' +
       '<div class="aspect-[2/3] w-36 sm:w-44 mx-auto rounded-xl overflow-hidden border border-edge shadow-xl" style="background:' + esc(c.color || '#1e1b4b') + '"><img src="' + esc(c.large || '') + '" class="w-full h-full object-cover" onerror="this.style.display=\'none\'" /></div>' +
-      '<div class="space-y-4 text-center md:text-left">' +
+      '<div class="space-y-4 text-center md:text-left min-w-0">' +
         '<div class="flex flex-wrap items-center justify-center md:justify-start gap-2"><span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-white/10">' + typeOf(m) + '</span><span class="px-2.5 py-0.5 rounded-md text-[11px] bg-white/5 text-zinc-300">' + esc(STATUS[m.status] || '') + '</span><span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold text-amber-400 bg-white/5">&#9733; ' + score(m) + '</span></div>' +
-        '<h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">' + esc(titleOf(m)) + '</h1>' +
+        '<h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white break-words">' + esc(titleOf(m)) + '</h1>' +
         '<p class="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed clamp3">' + esc(desc) + '</p>' +
         '<div class="flex flex-wrap items-center justify-center md:justify-start gap-3"><button type="button" onclick="openDetail(' + m.id + ')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white">Ver detalhes</button></div>' +
       '</div></div>' +
@@ -381,33 +789,128 @@ function renderHero() {
 }
 function heroTo(i) { hero.i = i; renderHero(); }
 
-// ============================ CATALOG ============================
 function initGenreSelect() {
   document.getElementById('fGenre').innerHTML = '<option value="">Todos os gêneros</option>' + Object.keys(GENRES).map(g => '<option value="' + g + '">' + GENRES[g] + '</option>').join('');
 }
-let catTimer;
+let catTimer, suggestTimer, catReq = 0, suggList = [];
+function hideSuggest() { const b = document.getElementById('searchSuggest'); if (b) { b.classList.add('hidden'); } }
+function onSearchInput() {
+  clearTimeout(catTimer); catTimer = setTimeout(resetCat, 900);
+  clearTimeout(suggestTimer);
+  const q = document.getElementById('fQ').value.trim();
+  const box = document.getElementById('searchSuggest');
+  if (q.length < 2) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="px-3.5 py-2.5 text-xs text-zinc-400">Buscando sugestões...</div>';
+  box.classList.remove('hidden');
+  suggestTimer = setTimeout(() => loadSearchSuggestions(q), 300);
+}
+function reopenSuggest() {
+  const q = document.getElementById('fQ').value.trim();
+  const box = document.getElementById('searchSuggest');
+  if (q.length >= 2 && box.innerHTML) box.classList.remove('hidden');
+}
+async function loadSearchSuggestions(term) {
+  const box = document.getElementById('searchSuggest');
+  if (!box) return;
+  try {
+    const d = await gql('query($s:String){Page(page:1,perPage:6){media(type:MANGA,isAdult:false,search:$s,sort:[SEARCH_MATCH,POPULARITY_DESC]){id title{romaji english} coverImage{large} countryOfOrigin averageScore}}}', { s: term });
+    if (document.getElementById('fQ').value.trim() !== term) return;
+    const list = (d.Page && d.Page.media) || [];
+    suggList = list;
+    if (!list.length) {
+      box.innerHTML = '<div class="px-3.5 py-2.5 text-xs text-zinc-400">Nenhuma sugestão para "' + esc(term) + '".</div>';
+      box.classList.remove('hidden');
+      return;
+    }
+    box.innerHTML = list.map(m =>
+      '<button type="button" onclick="selectSuggestion(' + m.id + ')" class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-white/10 transition">' +
+        '<img src="' + esc((m.coverImage && m.coverImage.large) || '') + '" class="w-8 h-11 rounded object-cover shrink-0 bg-obsidian" onerror="this.style.display=\'none\'" />' +
+        '<div class="min-w-0 flex-1">' +
+          '<p class="text-xs font-bold text-white truncate">' + esc(titleOf(m)) + '</p>' +
+          '<p class="text-[11px] text-zinc-400">' + typeOf(m) + (m.averageScore ? ' • &#9733; ' + score(m) : '') + '</p>' +
+        '</div>' +
+      '</button>'
+    ).join('');
+    box.classList.remove('hidden');
+  } catch (e) {
+    if (document.getElementById('fQ').value.trim() !== term) return;
+    box.innerHTML = '<div class="px-3.5 py-2.5 text-xs text-zinc-400">Não foi possível buscar sugestões agora.</div>';
+    box.classList.remove('hidden');
+  }
+}
+function selectSuggestion(id) {
+  const m = suggList.find(x => x.id === id);
+  const fQ = document.getElementById('fQ');
+  if (fQ && m) fQ.value = titleOf(m);
+  clearTimeout(catTimer); clearTimeout(suggestTimer);
+  hideSuggest();
+  openDetail(id);
+}
+document.addEventListener('click', function (ev) {
+  const box = document.getElementById('searchSuggest');
+  const fQ = document.getElementById('fQ');
+  if (box && fQ && !box.contains(ev.target) && ev.target !== fQ) box.classList.add('hidden');
+});
 function debounceCat() { clearTimeout(catTimer); catTimer = setTimeout(resetCat, 450); }
-function resetCat() { cat.page = 1; loadCatalog(); }
+function resetCat() { cat.page = 1; hideSuggest(); loadCatalog(); }
+function buildCatalogVariables() {
+  const search = document.getElementById('fQ').value.trim();
+  const genre = document.getElementById('fGenre').value;
+  const country = document.getElementById('fCountry').value;
+  const status = document.getElementById('fStatus').value;
+  const sortSel = document.getElementById('fSort').value;
+  const vars = { page: cat.page, sort: [search && sortSel === 'POPULARITY_DESC' ? 'SEARCH_MATCH' : sortSel] };
+  if (search) vars.search = search;
+  if (genre) vars.genre = genre;
+  if (country) vars.country = country;
+  if (status) vars.status = status;
+  return vars;
+}
+async function queryCatalog(vars, strictFormat) {
+  const args = [
+    'type:MANGA',
+    'isAdult:false',
+    strictFormat ? FMT : '',
+    vars.search ? 'search:$search' : '',
+    vars.genre ? 'genre:$genre' : '',
+    vars.country ? 'countryOfOrigin:$country' : '',
+    vars.status ? 'status:$status' : '',
+    'sort:$sort'
+  ].filter(Boolean).join(',');
+  const decls = [
+    '$page:Int',
+    vars.search ? '$search:String' : '',
+    vars.genre ? '$genre:String' : '',
+    vars.country ? '$country:CountryCode' : '',
+    vars.status ? '$status:MediaStatus' : '',
+    '$sort:[MediaSort]'
+  ].filter(Boolean).join(',');
+  const q = 'query(' + decls + '){Page(page:$page,perPage:20){pageInfo{hasNextPage total}media(' + args + '){...F}}}' + F;
+  return gql(q, vars);
+}
 async function loadCatalog() {
   const grid = document.getElementById('catGrid');
-  grid.innerHTML = skeletons(10);
-  const v = {
-    page: cat.page,
-    search: document.getElementById('fQ').value.trim() || null,
-    genre: document.getElementById('fGenre').value || null,
-    country: document.getElementById('fCountry').value || null,
-    status: document.getElementById('fStatus').value || null,
-    sort: [document.getElementById('fSort').value]
-  };
-  if (v.search && v.sort[0] === 'POPULARITY_DESC') v.sort = ['SEARCH_MATCH'];
-  const q = 'query($page:Int,$search:String,$genre:String,$country:CountryCode,$status:MediaStatus,$sort:[MediaSort]){Page(page:$page,perPage:20){pageInfo{hasNextPage total}media(type:MANGA,isAdult:false,' + FMT + ',search:$search,genre:$genre,countryOfOrigin:$country,status:$status,sort:$sort){...F}}}' + F;
+  const tok = ++catReq;
+  if (grid.querySelector('article')) grid.style.opacity = '.45'; else grid.innerHTML = skeletons(10);
+  const vars = buildCatalogVariables();
   try {
-    const d = await gql(q, v);
-    const p = d.Page;
-    document.getElementById('catInfo').textContent = (p.pageInfo.total ? p.pageInfo.total.toLocaleString('pt-BR') : '0') + ' obras encontradas';
-    grid.innerHTML = p.media.length ? p.media.map(m => card(m)).join('') : '<div class="col-span-full rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400">Nenhuma obra encontrada com esses filtros.</div>';
+    let d = await queryCatalog(vars, true);
+    let media = (d.Page && d.Page.media) || [];
+    if (!media.length && (vars.genre || vars.search)) {
+      d = await queryCatalog(vars, false);
+      media = (d.Page && d.Page.media) || [];
+    }
+    if (tok !== catReq) return;
+    const p = d.Page || { pageInfo: { hasNextPage: false, total: 0 } };
+    document.getElementById('catInfo').textContent = (p.pageInfo.total ? p.pageInfo.total.toLocaleString('pt-BR') : media.length) + ' obras encontradas';
+    grid.innerHTML = media.length ? media.map(m => card(m)).join('') : '<div class="col-span-full rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400">Nenhuma obra encontrada com esses filtros.</div>';
+    grid.style.opacity = '';
     pager('catPager', cat.page, p.pageInfo.hasNextPage, 'catPage');
-  } catch (e) { grid.innerHTML = errorBox('loadCatalog()'); }
+  } catch (e) {
+    if (tok !== catReq) return;
+    grid.style.opacity = '';
+    grid.innerHTML = errorBox('loadCatalog()');
+  }
 }
 function catPage(n) { cat.page = Math.max(1, n); loadCatalog(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function pager(id, page, hasNext, fn) {
@@ -417,7 +920,6 @@ function pager(id, page, hasNext, fn) {
     '<button type="button" ' + (hasNext ? '' : 'disabled') + ' onclick="' + fn + '(' + (page + 1) + ')" class="px-4 py-2 rounded-xl bg-panel border border-edge text-sm font-bold ' + (hasNext ? 'hover:border-crimson/70' : 'opacity-40') + '">Próxima &rarr;</button>';
 }
 
-// ============================ ADULT (+18) ============================
 function openGate() { const g = document.getElementById('gate'); g.classList.remove('hidden'); g.classList.add('flex'); }
 function closeGate() { const g = document.getElementById('gate'); g.classList.add('hidden'); g.classList.remove('flex'); }
 function confirmAdult() { adultOk = true; try { sessionStorage.setItem('rv_adult_ok', '1'); } catch (e) {} closeGate(); go('adult'); }
@@ -438,7 +940,6 @@ async function loadAdult() {
 }
 function adultPage(n) { adult.page = Math.max(1, n); loadAdult(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-// ============================ FAVORITES ============================
 function renderFavs() {
   const ids = Array.from(new Set(Object.keys(favs).concat(Object.keys(progress))));
   const grid = document.getElementById('favGrid');
@@ -449,7 +950,6 @@ function renderFavs() {
   }).join('');
 }
 
-// ============================ DETAIL & COMMENTS ============================
 function ensureSocial(id) {
   if (!social[id]) social[id] = { rating: 0, comments: [] };
   if (!Array.isArray(social[id].comments)) social[id].comments = [];
@@ -460,83 +960,50 @@ function ensureSocial(id) {
   });
   return social[id];
 }
-
 function updateCharCount() {
-  const ta = document.getElementById('cText');
-  const cnt = document.getElementById('cCharCount');
+  const ta = document.getElementById('cText'), cnt = document.getElementById('cCharCount');
   if (ta && cnt) cnt.textContent = ta.value.length + '/600';
 }
-
-function setCommentSort(mode) {
-  commentSort = mode;
-  replyOpenIdx = null;
-  confirmDeleteKey = null;
-  if (window.__cur) renderDetail(window.__cur);
-}
-
-function toggleReplyBox(origIdx) {
-  replyOpenIdx = (replyOpenIdx === origIdx) ? null : origIdx;
-  confirmDeleteKey = null;
-  if (window.__cur) renderDetail(window.__cur);
-}
-
+function setCommentSort(mode) { commentSort = mode; replyOpenIdx = null; confirmDeleteKey = null; if (window.__cur) renderDetail(window.__cur); }
+function toggleReplyBox(origIdx) { replyOpenIdx = (replyOpenIdx === origIdx) ? null : origIdx; confirmDeleteKey = null; if (window.__cur) renderDetail(window.__cur); }
 function askDeleteComment(key) {
-  confirmDeleteKey = (confirmDeleteKey === key) ? null : key;
-  if (window.__cur) renderDetail(window.__cur);
-}
-
+  if (!requireLogin()) return;
+  const sc0 = social[detailId], pp = String(key).split('-');
+  const cm0 = sc0 && sc0.comments[+pp[1]], tgt = cm0 && (pp[0] === 'r' ? (cm0.replies || [])[+pp[2]] : cm0);
+  if (tgt && tgt.uid && tgt.uid !== currentUser().email) { showMsg('Você só pode excluir os seus próprios comentários.'); return; } confirmDeleteKey = (confirmDeleteKey === key) ? null : key; if (window.__cur) renderDetail(window.__cur); }
 function toggleLikeComment(id, origIdx) {
-  const sc = ensureSocial(id);
-  const c = sc.comments[origIdx];
+  if (!requireLogin()) return;
+  const sc = ensureSocial(id), c = sc.comments[origIdx];
   if (!c) return;
   c.liked = !c.liked;
   c.likes = Math.max(0, (c.likes || 0) + (c.liked ? 1 : -1));
-  save('rv_social_v3', social);
-  renderDetail(window.__cur);
+  save('rv_social_v3', social); renderDetail(window.__cur);
 }
-
 function addReply(id, origIdx) {
-  const nameEl = document.getElementById('rName-' + origIdx);
-  const textEl = document.getElementById('rText-' + origIdx);
-  const text = textEl ? textEl.value.trim() : '';
-  const name = (nameEl && nameEl.value.trim()) || 'Leitor';
-  if (!text) {
-    showMsg('Escreva uma resposta antes de publicar.');
-    return;
-  }
-  const sc = ensureSocial(id);
-  const c = sc.comments[origIdx];
+  if (!requireLogin()) return;
+  const nameEl = document.getElementById('rName-' + origIdx), textEl = document.getElementById('rText-' + origIdx);
+  const text = textEl ? textEl.value.trim() : '', name = currentUser().name;
+  if (!text) { showMsg('Escreva uma resposta antes de publicar.'); return; }
+  const sc = ensureSocial(id), c = sc.comments[origIdx];
   if (!c) return;
-  c.replies.push({ name: name, text: text, date: new Date().toLocaleDateString('pt-BR') });
-  replyOpenIdx = null;
-  save('rv_social_v3', social);
-  renderDetail(window.__cur);
+  c.replies.push({ uid: currentUser().email, name, text, date: new Date().toLocaleDateString('pt-BR') });
+  replyOpenIdx = null; save('rv_social_v3', social); renderDetail(window.__cur);
 }
-
 function delReply(id, origIdx, replyIdx) {
-  const sc = ensureSocial(id);
-  const c = sc.comments[origIdx];
+  const sc = ensureSocial(id), c = sc.comments[origIdx];
   if (!c || !c.replies) return;
-  c.replies.splice(replyIdx, 1);
-  confirmDeleteKey = null;
-  save('rv_social_v3', social);
-  renderDetail(window.__cur);
+  c.replies.splice(replyIdx, 1); confirmDeleteKey = null; save('rv_social_v3', social); renderDetail(window.__cur);
 }
-
 function renderStarsBadge(rating) {
   if (!rating || rating < 1) return '';
   let out = '';
-  for (let i = 1; i <= 5; i++) {
-    out += '<span class="' + (i <= rating ? 'text-amber-400' : 'text-zinc-700') + '">&#9733;</span>';
-  }
-  return '<span class="inline-flex items-center gap-0.5 text-xs ml-1.5" title="Sua avaliação nesta obra">' + out + '</span>';
+  for (let i = 1; i <= 5; i++) out += '<span class="' + (i <= rating ? 'text-amber-400' : 'text-zinc-700') + '">&#9733;</span>';
+  return '<span class="inline-flex items-center gap-0.5 text-xs ml-1.5">' + out + '</span>';
 }
 
 async function openDetail(id) {
   if (view !== 'detail') prevView = view;
-  detailId = id;
-  replyOpenIdx = null;
-  confirmDeleteKey = null;
+  detailId = id; replyOpenIdx = null; confirmDeleteKey = null;
   const box = document.getElementById('detailBox');
   box.innerHTML = '<div class="skel h-72 rounded-2xl"></div><div class="skel h-40 rounded-2xl"></div>';
   show('detail');
@@ -557,73 +1024,28 @@ function renderDetail(m) {
   const sc = ensureSocial(id);
   const staff = (m.staff && m.staff.edges || []).map(e => esc(e.node.name.full) + ' <span class="text-zinc-500">(' + esc(e.role) + ')</span>').join(' • ');
   const tags = (m.tags || []).filter(x => !x.isMediaSpoiler).slice(0, 8).map(x => '<span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-zinc-300">' + esc(x.name) + '</span>').join('');
-  const official = (m.externalLinks || []).filter(l => !l.isDisabled && l.type === 'STREAMING' && BR_OK.test(l.url)).map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-crimson/10 border border-crimson/40 hover:border-crimson transition"><span class="font-bold text-sm text-white">' + esc(l.site) + '</span><span class="text-xs text-crimson font-bold">Link oficial &rarr;</span></a>').join('');
-  const stores = PLATFORMS.map(p => '<a href="' + esc(platformUrl(p, t)) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0b0b11] border border-edge hover:border-crimson/70 transition"><span class="font-bold text-sm text-white">' + p + '</span><span class="text-zinc-400 text-xs">Buscar &rarr;</span></a>').join('');
+  const official = mmLink(m) + ((m.externalLinks || []).filter(l => !l.isDisabled && l.type === 'STREAMING' && BR_OK.test(l.url)).filter((l, i, arr) => arr.findIndex(x => String(x.site).trim().toLowerCase() === String(l.site).trim().toLowerCase()) === i).map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-crimson/10 border border-crimson/40 hover:border-crimson transition"><span class="font-bold text-sm text-white">' + esc(l.site) + '</span><span class="text-xs text-crimson font-bold">Link oficial &rarr;</span></a>').join(''));
+  const stores = official ? '' : '<div class="rounded-xl bg-[#0b0b11] border border-edge p-4 text-sm text-zinc-300 leading-relaxed space-y-2"><p class="font-bold text-white">Ainda não há onde ler esta obra oficialmente.</p><p class="text-zinc-400">Sabe onde ela pode ser lida de forma oficial? Ou você é autor(a) ou tradutor(a) e quer publicar o seu trabalho (por exemplo, uma tradução para o português)? Mande uma mensagem para mim e a obra pode ser postada aqui no RoninVerse, com os seus créditos. Assim o site cresce junto com a comunidade.</p><p class="text-xs text-zinc-500">Só são aceitos trabalhos com autorização do autor ou da editora.</p><button type="button" onclick="go(\'suggest\')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Falar comigo</button></div>';
   const recs = (m.recommendations && m.recommendations.nodes || []).map(n => n.mediaRecommendation).filter(r => r && !r.isAdult);
   const alt = [m.title.native].concat(m.synonyms || []).filter(Boolean).slice(0, 3).map(esc).join(' • ');
   const stars = [1,2,3,4,5].map(n => '<button type="button" onclick="rate(' + id + ',' + n + ')" class="text-2xl transition ' + (n <= sc.rating ? 'text-amber-400' : 'text-zinc-600 hover:text-amber-300') + '" aria-label="' + n + ' estrelas">&#9733;</button>').join('');
-
-  // Ordenação dos comentários preservando o índice original para curtir/responder/excluir
   const indexed = sc.comments.map((cm, origIdx) => ({ cm, origIdx }));
-  if (commentSort === 'likes') {
-    indexed.sort((a, b) => (b.cm.likes || 0) - (a.cm.likes || 0));
-  }
+  if (commentSort === 'likes') indexed.sort((a, b) => (b.cm.likes || 0) - (a.cm.likes || 0));
 
   const commentsHtml = indexed.length ? indexed.map(({ cm, origIdx }) => {
-    const delKey = 'c-' + origIdx;
-    const isConfirming = confirmDeleteKey === delKey;
-    const repliesHtml = (cm.replies || []).length
-      ? '<div class="mt-3 pl-4 border-l-2 border-edge space-y-2.5">' + cm.replies.map((rp, rIdx) => {
-          const rDelKey = 'r-' + origIdx + '-' + rIdx;
-          const rConfirm = confirmDeleteKey === rDelKey;
-          return '<div class="rounded-lg bg-panel/80 border border-edge/70 p-3 space-y-1">' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<p class="text-xs font-bold text-zinc-200">' + esc(rp.name) + ' <span class="text-[11px] text-zinc-500 font-normal">' + esc(rp.date) + '</span></p>' +
-              (rConfirm
-                ? '<div class="flex items-center gap-1.5 text-[11px]"><button type="button" onclick="delReply(' + id + ',' + origIdx + ',' + rIdx + ')" class="text-rose-400 font-bold hover:underline">Confirmar</button><button type="button" onclick="askDeleteComment(\'' + rDelKey + '\')" class="text-zinc-400 hover:text-white">Cancelar</button></div>'
-                : '<button type="button" onclick="askDeleteComment(\'' + rDelKey + '\')" class="text-[11px] text-zinc-500 hover:text-rose-400 transition">Excluir</button>'
-              ) +
-            '</div>' +
-            '<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">' + esc(rp.text) + '</p>' +
-          '</div>';
-        }).join('') + '</div>'
-      : '';
-
-    const replyBoxHtml = replyOpenIdx === origIdx
-      ? '<div class="mt-3 pl-4 border-l-2 border-crimson/50 space-y-2">' +
-          '<input id="rName-' + origIdx + '" maxlength="24" placeholder="Seu apelido" class="w-full sm:w-52 rounded-lg bg-panel border border-edge px-3 py-1.5 text-xs text-white focus:border-crimson focus:outline-none" />' +
-          '<textarea id="rText-' + origIdx + '" rows="2" maxlength="400" placeholder="Escreva uma resposta para ' + esc(cm.name) + '..." class="w-full rounded-lg bg-panel border border-edge p-2.5 text-xs sm:text-sm text-white focus:border-crimson focus:outline-none"></textarea>' +
-          '<div class="flex items-center gap-2">' +
-            '<button type="button" onclick="addReply(' + id + ',' + origIdx + ')" class="px-3.5 py-1.5 rounded-lg bg-crimson hover:bg-rose-600 text-xs font-bold text-white transition">Enviar resposta</button>' +
-            '<button type="button" onclick="toggleReplyBox(' + origIdx + ')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-zinc-300 transition">Cancelar</button>' +
-          '</div>' +
-        '</div>'
-      : '';
-
-    return '<div class="rounded-xl bg-[#0b0b11] border border-edge p-4 space-y-2">' +
-      '<div class="flex flex-wrap items-center justify-between gap-2">' +
-        '<div class="flex items-center flex-wrap gap-1">' +
-          '<p class="text-sm font-bold text-white">' + esc(cm.name) + '</p>' +
-          renderStarsBadge(sc.rating) +
-          '<span class="text-[11px] text-zinc-500 font-normal ml-1">' + esc(cm.date) + '</span>' +
-        '</div>' +
-        (isConfirming
-          ? '<div class="flex items-center gap-2 text-xs"><span class="text-zinc-400">Excluir?</span><button type="button" onclick="delComment(' + id + ',' + origIdx + ')" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold hover:bg-rose-500">Sim</button><button type="button" onclick="askDeleteComment(\'' + delKey + '\')" class="px-2 py-0.5 rounded bg-white/10 text-zinc-300 hover:bg-white/20">Não</button></div>'
-          : '<button type="button" onclick="askDeleteComment(\'' + delKey + '\')" class="text-xs text-zinc-500 hover:text-rose-400 transition">Excluir</button>'
-        ) +
-      '</div>' +
-      '<p class="text-sm text-zinc-200 leading-relaxed whitespace-pre-line">' + esc(cm.text) + '</p>' +
-      '<div class="flex items-center gap-3 pt-1">' +
-        '<button type="button" onclick="toggleLikeComment(' + id + ',' + origIdx + ')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ' + (cm.liked ? 'bg-crimson/15 border-crimson/50 text-crimson' : 'bg-white/5 border-edge text-zinc-300 hover:text-white hover:bg-white/10') + '">' +
-          '<span>&#128077;</span><span>' + (cm.likes || 0) + '</span>' +
-        '</button>' +
-        '<button type="button" onclick="toggleReplyBox(' + origIdx + ')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-edge text-zinc-300 hover:text-white hover:bg-white/10 transition">' +
-          'Responder' + ((cm.replies || []).length ? ' (' + cm.replies.length + ')' : '') +
-        '</button>' +
-      '</div>' +
-      replyBoxHtml +
-      repliesHtml +
-    '</div>';
+    const delKey = 'c-' + origIdx, isConfirming = confirmDeleteKey === delKey;
+    const repliesHtml = (cm.replies || []).length ? '<div class="mt-3 pl-4 border-l-2 border-edge space-y-2.5">' + cm.replies.map((rp, rIdx) => {
+      const rDelKey = 'r-' + origIdx + '-' + rIdx, rConfirm = confirmDeleteKey === rDelKey;
+      return '<div class="rounded-lg bg-panel/80 border border-edge/70 p-3 space-y-1"><div class="flex items-center justify-between gap-2"><p class="text-xs font-bold text-zinc-200">' + esc(rp.name) + ' <span class="text-[11px] text-zinc-500 font-normal">' + esc(rp.date) + '</span></p>' +
+        (rConfirm ? '<div class="flex items-center gap-1.5 text-[11px]"><button type="button" onclick="delReply(' + id + ',' + origIdx + ',' + rIdx + ')" class="text-rose-400 font-bold hover:underline">Confirmar</button><button type="button" onclick="askDeleteComment(\'' + rDelKey + '\')" class="text-zinc-400 hover:text-white">Cancelar</button></div>'
+        : '<button type="button" onclick="askDeleteComment(\'' + rDelKey + '\')" class="text-[11px] text-zinc-500 hover:text-rose-400 transition">Excluir</button>') +
+      '</div><p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">' + esc(rp.text) + '</p></div>';
+    }).join('') + '</div>' : '';
+    const replyBoxHtml = replyOpenIdx === origIdx ? '<div class="mt-3 pl-4 border-l-2 border-crimson/50 space-y-2"><textarea id="rText-' + origIdx + '" rows="2" maxlength="400" placeholder="Escreva uma resposta para ' + esc(cm.name) + '..." class="w-full rounded-lg bg-panel border border-edge p-2.5 text-xs sm:text-sm text-white focus:border-crimson focus:outline-none"></textarea><div class="flex items-center gap-2"><button type="button" onclick="addReply(' + id + ',' + origIdx + ')" class="px-3.5 py-1.5 rounded-lg bg-crimson hover:bg-rose-600 text-xs font-bold text-white transition">Enviar resposta</button><button type="button" onclick="toggleReplyBox(' + origIdx + ')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-zinc-300 transition">Cancelar</button></div></div>' : '';
+    return '<div class="rounded-xl bg-[#0b0b11] border border-edge p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center flex-wrap gap-1"><p class="text-sm font-bold text-white">' + esc(cm.name) + '</p>' + renderStarsBadge(sc.rating) + '<span class="text-[11px] text-zinc-500 font-normal ml-1">' + esc(cm.date) + '</span></div>' +
+      (isConfirming ? '<div class="flex items-center gap-2 text-xs"><span class="text-zinc-400">Excluir?</span><button type="button" onclick="delComment(' + id + ',' + origIdx + ')" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold hover:bg-rose-500">Sim</button><button type="button" onclick="askDeleteComment(\'' + delKey + '\')" class="px-2 py-0.5 rounded bg-white/10 text-zinc-300 hover:bg-white/20">Não</button></div>'
+      : '<button type="button" onclick="askDeleteComment(\'' + delKey + '\')" class="text-xs text-zinc-500 hover:text-rose-400 transition">Excluir</button>') +
+    '</div><p class="text-sm text-zinc-200 leading-relaxed whitespace-pre-line">' + esc(cm.text) + '</p><div class="flex items-center gap-3 pt-1"><button type="button" onclick="toggleLikeComment(' + id + ',' + origIdx + ')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ' + (cm.liked ? 'bg-crimson/15 border-crimson/50 text-crimson' : 'bg-white/5 border-edge text-zinc-300 hover:text-white hover:bg-white/10') + '"><span>&#128077;</span><span>' + (cm.likes || 0) + '</span></button><button type="button" onclick="toggleReplyBox(' + origIdx + ')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-edge text-zinc-300 hover:text-white hover:bg-white/10 transition">Responder' + ((cm.replies || []).length ? ' (' + cm.replies.length + ')' : '') + '</button></div>' + replyBoxHtml + repliesHtml + '</div>';
   }).join('') : '<p class="text-sm text-zinc-500">Nenhum comentário ainda. Seja o primeiro!</p>';
 
   document.getElementById('detailBox').innerHTML =
@@ -631,10 +1053,8 @@ function renderDetail(m) {
       (m.bannerImage ? '<img src="' + esc(m.bannerImage) + '" class="absolute inset-0 w-full h-full object-cover opacity-20" onerror="this.style.display=\'none\'" />' : '') +
       '<div class="relative p-5 sm:p-7 grid grid-cols-1 md:grid-cols-[230px_1fr] gap-6">' +
         '<div class="aspect-[2/3] w-44 md:w-full mx-auto rounded-xl overflow-hidden border border-edge" style="background:' + esc(c.color || '#1e1b4b') + '"><img src="' + esc(c.extraLarge || c.large || '') + '" class="w-full h-full object-cover" onerror="this.style.display=\'none\'" /></div>' +
-        '<div class="space-y-4">' +
-          '<div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-white/10">' + typeOf(m) + '</span><span class="px-2.5 py-0.5 rounded-md text-xs bg-white/5 text-zinc-300">' + esc(STATUS[m.status] || '') + '</span><span class="px-2.5 py-0.5 rounded-md text-xs font-bold text-amber-400 bg-white/5">&#9733; ' + score(m) + '</span></div>' +
-          '<h1 class="text-2xl sm:text-4xl font-black text-white">' + esc(t) + '</h1>' +
-          (alt ? '<p class="text-xs text-zinc-400">' + alt + '</p>' : '') +
+        '<div class="space-y-4 min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-white/10">' + typeOf(m) + '</span><span class="px-2.5 py-0.5 rounded-md text-xs bg-white/5 text-zinc-300">' + esc(STATUS[m.status] || '') + '</span><span class="px-2.5 py-0.5 rounded-md text-xs font-bold text-amber-400 bg-white/5">&#9733; ' + score(m) + '</span></div>' +
+          '<h1 class="text-2xl sm:text-4xl font-black text-white break-words">' + esc(t) + '</h1>' + (alt ? '<p class="text-xs text-zinc-400">' + alt + '</p>' : '') +
           '<div class="flex flex-wrap gap-2">' + (m.genres || []).map(g => '<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson/15 text-crimson border border-crimson/30">' + esc(pt(g)) + '</span>').join('') + '</div>' +
           '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Capítulos</p><p class="font-bold">' + (m.chapters || '–') + '</p></div><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Volumes</p><p class="font-bold">' + (m.volumes || '–') + '</p></div><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Ano</p><p class="font-bold">' + ((m.startDate && m.startDate.year) || '–') + '</p></div><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Popularidade</p><p class="font-bold">' + (m.popularity ? m.popularity.toLocaleString('pt-BR') : '–') + '</p></div></div>' +
           '<div><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200 mb-1.5">Sinopse</h2><p id="desc" class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">' + (esc(cleanDesc(m.description)) || 'Sinopse indisponível.') + '</p><p id="descNote" class="text-[11px] text-zinc-500 mt-1"></p></div>' +
@@ -642,78 +1062,33 @@ function renderDetail(m) {
           (tags ? '<div class="flex flex-wrap gap-2">' + tags + '</div>' : '') +
           '<div class="flex flex-wrap gap-3 pt-1"><button type="button" onclick="toggleFav(' + id + ')" class="px-4 py-2.5 rounded-xl border text-sm font-bold transition ' + (isFav ? 'bg-crimson/20 border-crimson text-crimson' : 'bg-white/5 border-edge text-zinc-200 hover:bg-white/10') + '">' + (isFav ? '★ Favoritado' : '☆ Favoritar') + '</button><button type="button" onclick="shareWork(' + id + ')" class="px-4 py-2.5 rounded-xl border border-edge bg-white/5 hover:bg-white/10 text-sm font-bold text-zinc-200 transition">&#128279; Compartilhar</button></div><p id="shareMsg" class="text-xs text-emerald-400 min-h-[1rem]"></p>' +
         '</div></div></div>' +
-    '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">' +
-      '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4"><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Onde ler oficialmente</h2>' + (official ? '<div class="space-y-2.5">' + official + '</div>' : '') + '<p class="text-xs text-zinc-400">Buscar nas lojas e plataformas oficiais:</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + stores + '</div></div>' +
-      '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4"><div class="flex items-center justify-between"><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Progresso de leitura</h2><span class="text-xs font-bold text-crimson">' + pct + '%</span></div>' +
-        '<div class="flex items-center gap-2"><button type="button" onclick="stepProg(' + id + ',-1)" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 font-black text-lg">-1</button><input type="number" min="0" value="' + cap + '" onchange="setProg(' + id + ',this.value)" class="flex-1 h-11 rounded-xl bg-[#0b0b11] border border-edge px-3 text-center font-bold text-white focus:border-crimson focus:outline-none" /><button type="button" onclick="stepProg(' + id + ',1)" class="w-11 h-11 rounded-xl bg-crimson hover:bg-rose-600 font-black text-lg">+1</button></div>' +
-        '<div class="h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crimson transition-all" style="width:' + pct + '%"></div></div><p class="text-xs text-zinc-400">Salvo apenas no seu navegador.</p></div>' +
-    '</div>' +
-    '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-5">' +
-      '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-edge pb-4">' +
-        '<div><h2 class="text-lg font-black text-white">Sua avaliação &amp; comentários</h2><p class="text-xs text-zinc-400">Avaliações e comentários ficam salvos apenas neste navegador (sem servidor).</p></div>' +
-        '<div class="flex items-center gap-1">' + stars + '</div>' +
-      '</div>' +
-      '<div class="space-y-2.5">' +
-        '<input id="cName" maxlength="24" placeholder="Seu apelido" class="w-full sm:w-60 rounded-xl bg-[#0b0b11] border border-edge px-3.5 py-2 text-sm text-white focus:border-crimson focus:outline-none" />' +
-        '<textarea id="cText" rows="3" maxlength="600" oninput="updateCharCount()" placeholder="Escreva sua opinião sobre ' + esc(t) + '..." class="w-full rounded-xl bg-[#0b0b11] border border-edge p-3.5 text-sm text-white focus:border-crimson focus:outline-none"></textarea>' +
-        '<div class="flex flex-wrap items-center justify-between gap-3">' +
-          '<button type="button" onclick="addComment(' + id + ')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Publicar comentário</button>' +
-          '<span id="cCharCount" class="text-xs font-semibold text-zinc-400">0/600</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-edge">' +
-        '<p class="text-xs font-bold text-zinc-400 uppercase tracking-wider">' + sc.comments.length + ' comentário' + (sc.comments.length === 1 ? '' : 's') + '</p>' +
-        '<select onchange="setCommentSort(this.value)" class="rounded-lg bg-[#0b0b11] border border-edge px-3 py-1.5 text-xs font-semibold text-zinc-200 focus:border-crimson focus:outline-none">' +
-          '<option value="recent"' + (commentSort === 'recent' ? ' selected' : '') + '>Mais recentes</option>' +
-          '<option value="likes"' + (commentSort === 'likes' ? ' selected' : '') + '>Mais curtidos</option>' +
-        '</select>' +
-      '</div>' +
-      '<div class="space-y-3">' + commentsHtml + '</div>' +
-    '</div>' +
+    '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4"><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Onde ler oficialmente</h2>' + (official ? '<p class="text-xs text-zinc-400">Escolha uma plataforma oficial. Os capítulos grátis variam conforme a plataforma.</p>' : '') + (official ? '<div class="space-y-2.5">' + official + '</div>' : '') + '' + stores + '</div><div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4"><div class="flex items-center justify-between"><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Progresso de leitura</h2><span class="text-xs font-bold text-crimson">' + pct + '%</span></div><div class="flex items-center gap-2"><button type="button" onclick="stepProg(' + id + ',-1)" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 font-black text-lg">-1</button><input type="number" min="0" value="' + cap + '" onchange="setProg(' + id + ',this.value)" class="flex-1 h-11 rounded-xl bg-[#0b0b11] border border-edge px-3 text-center font-bold text-white focus:border-crimson focus:outline-none" /><button type="button" onclick="stepProg(' + id + ',1)" class="w-11 h-11 rounded-xl bg-crimson hover:bg-rose-600 font-black text-lg">+1</button></div><div class="h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crimson transition-all" style="width:' + pct + '%"></div></div><p class="text-xs text-zinc-300 leading-relaxed">Use para marcar até qual capítulo você já leu. Digite o número ou use -1 e +1. O site guarda o seu avanço e mostra a obra em &quot;Continuar lendo&quot; no Início e em Favoritos, para você retomar de onde parou.</p><p class="text-xs text-zinc-500">Salvo apenas no seu navegador.</p></div></div>' +
+    '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-edge pb-4"><div><h2 class="text-lg font-black text-white">Sua avaliação &amp; comentários</h2><p class="text-xs text-zinc-400">Avaliações e comentários ficam salvos apenas neste navegador (sem servidor).</p></div><div class="flex items-center gap-1">' + stars + '</div></div><div class="space-y-2.5"><textarea id="cText" rows="3" maxlength="600" oninput="updateCharCount()" placeholder="Escreva sua opinião sobre ' + esc(t) + '..." class="w-full rounded-xl bg-[#0b0b11] border border-edge p-3.5 text-sm text-white focus:border-crimson focus:outline-none"></textarea><div class="flex flex-wrap items-center justify-between gap-3"><button type="button" onclick="addComment(' + id + ')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Publicar comentário</button><span id="cCharCount" class="text-xs font-semibold text-zinc-400">0/600</span></div></div><div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-edge"><p class="text-xs font-bold text-zinc-400 uppercase tracking-wider">' + sc.comments.length + ' comentário' + (sc.comments.length === 1 ? '' : 's') + '</p><select onchange="setCommentSort(this.value)" class="rounded-lg bg-[#0b0b11] border border-edge px-3 py-1.5 text-xs font-semibold text-zinc-200 focus:border-crimson focus:outline-none"><option value="recent"' + (commentSort === 'recent' ? ' selected' : '') + '>Mais recentes</option><option value="likes"' + (commentSort === 'likes' ? ' selected' : '') + '>Mais curtidos</option></select></div><div class="space-y-3">' + commentsHtml + '</div></div>' +
     renderAdSlot('adSlotDetail', 'Espaço reservado para anúncio — compatível com Google AdSense') +
-    (recs.length ? '<section class="space-y-4"><h2 class="text-lg font-black">Quem leu também gostou</h2><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">' + recs.map(r => card(r)).join('') + '</div></section>' : '');
+    (recs.length ? '<section class="space-y-4 min-w-0"><h2 class="text-lg font-black">Quem leu também gostou</h2><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5 sm:gap-4 min-w-0">' + recs.map(r => card(r)).join('') + '</div></section>' : '');
   window.__cur = m;
   translateDesc(m);
 }
 function toggleFav(id) { if (favs[id]) delete favs[id]; else favs[id] = snap(window.__cur); save('rv_favs_v3', favs); renderDetail(window.__cur); }
 function setProg(id, v) { const n = Math.max(0, parseInt(v, 10) || 0); progress[id] = { cap: n, snap: snap(window.__cur) }; save('rv_prog_v3', progress); renderDetail(window.__cur); }
 function stepProg(id, d) { setProg(id, ((progress[id] && progress[id].cap) || 0) + d); }
-function rate(id, n) { const sc = ensureSocial(id); sc.rating = n; save('rv_social_v3', social); renderDetail(window.__cur); }
+function rate(id, n) { if (!requireLogin()) return; const sc = ensureSocial(id); sc.rating = n; save('rv_social_v3', social); renderDetail(window.__cur); }
 function addComment(id) {
-  const text = document.getElementById('cText').value.trim();
-  const name = document.getElementById('cName').value.trim() || 'Leitor';
-  if (!text) {
-    showMsg('Escreva um comentário antes de publicar.');
-    return;
-  }
+  if (!requireLogin()) return;
+  const text = document.getElementById('cText').value.trim(), name = currentUser().name;
+  if (!text) { showMsg('Escreva um comentário antes de publicar.'); return; }
   const sc = ensureSocial(id);
-  sc.comments.unshift({ name, text, date: new Date().toLocaleDateString('pt-BR'), likes: 0, liked: false, replies: [] });
-  save('rv_social_v3', social);
-  renderDetail(window.__cur);
+  sc.comments.unshift({ uid: currentUser().email, name, text, date: new Date().toLocaleDateString('pt-BR'), likes: 0, liked: false, replies: [] });
+  save('rv_social_v3', social); renderDetail(window.__cur);
 }
-function delComment(id, origIdx) {
-  const sc = ensureSocial(id);
-  sc.comments.splice(origIdx, 1);
-  confirmDeleteKey = null;
-  save('rv_social_v3', social);
-  renderDetail(window.__cur);
-}
-
-// ============================ COMPARTILHAR ============================
+function delComment(id, origIdx) { const sc = ensureSocial(id); sc.comments.splice(origIdx, 1); confirmDeleteKey = null; save('rv_social_v3', social); renderDetail(window.__cur); }
 function shareWork(id) {
-  const url = location.origin + location.pathname + '?obra=' + id;
-  const msg = document.getElementById('shareMsg');
-  const title = titleOf(window.__cur);
+  const url = location.origin + location.pathname + '?obra=' + id, msg = document.getElementById('shareMsg'), title = titleOf(window.__cur);
   if (navigator.share) { navigator.share({ title: title + ' no RoninVerse', url }).catch(() => {}); return; }
-  const t = document.createElement('textarea');
-  t.value = url;
-  document.body.appendChild(t);
-  t.select();
+  const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select();
   try { document.execCommand('copy'); msg.textContent = 'Link copiado!'; } catch (e) { msg.textContent = url; }
   document.body.removeChild(t);
 }
-
-// ============================ TRADUÇÃO PT-BR ============================
 async function trPT(text) {
   const parts = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text], chunks = [];
   let cur = '';
@@ -730,8 +1105,7 @@ async function trPT(text) {
   return out.join(' ');
 }
 async function translateDesc(m) {
-  const el = document.getElementById('desc'), note = document.getElementById('descNote');
-  const text = cleanDesc(m.description);
+  const el = document.getElementById('desc'), note = document.getElementById('descNote'), text = cleanDesc(m.description);
   if (!el || !text) return;
   if (trCache[m.id]) { el.textContent = trCache[m.id]; note.textContent = 'Tradução automática para o português.'; return; }
   note.textContent = 'Traduzindo sinopse para o português...';
@@ -747,7 +1121,11 @@ document.addEventListener('DOMContentLoaded', function () {
   const adHome = document.getElementById('adSlotHome');
   if (adHome) adHome.innerHTML = renderAdSlot('adSlotHomeInner', 'Espaço reservado para anúncio — compatível com Google AdSense');
   initGenreSelect();
+  updateUserBtn();
+  const fq = document.getElementById('fQ');
+  if (fq) fq.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { clearTimeout(catTimer); clearTimeout(suggestTimer); resetCat(); } });
   renderNav();
+  setTimeout(loadCatalogCounts, 2500);
   loadHome();
   openWelcomeIfNeeded();
   const obra = parseInt(new URLSearchParams(location.search).get('obra'), 10);
