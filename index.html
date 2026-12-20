@@ -1,10 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark scroll-smooth">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RoninVerse - Catálogo de Mangás, Manhwas e Manhuas</title>
-<meta name="description" content="Catálogo com milhares de mangás, manhwas e manhuas, com links para plataformas oficiais." />
+<meta name="description" content="Catálogo independente com milhares de mangás, manhwas e manhuas, atualizado automaticamente toda semana com links para plataformas oficiais." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -33,16 +34,32 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
       <button type="button" onclick="go('home')" class="shrink-0"><span class="text-lg sm:text-xl font-black tracking-tight text-crimson uppercase">RONINVERSE</span></button>
       <nav class="hidden md:flex items-center gap-1 text-sm font-semibold" id="navDesktop"></nav>
     </div>
-    <button type="button" onclick="focusSearch()" aria-label="Buscar" class="p-2.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-zinc-200 transition">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    </button>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="randomPick()" class="px-3 py-2 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-xs sm:text-sm font-bold text-zinc-200 transition">&#127922; Surpreenda-me</button>
+      <button type="button" onclick="focusSearch()" aria-label="Buscar" class="p-2.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-zinc-200 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
   </div>
   <div class="flex md:hidden items-center gap-1.5 px-4 pb-2.5 overflow-x-auto custom-scroll text-xs font-semibold" id="navMobile"></div>
 </header>
 
+<!-- Faixa discreta de aviso de atualização semanal -->
+<div class="bg-[#0f0f17] border-b border-edge/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-center gap-2 text-xs text-zinc-300">
+    <svg class="w-3.5 h-3.5 text-crimson shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+    </svg>
+    <span class="font-medium text-center">Catálogo atualizado automaticamente toda semana via AniList.</span>
+  </div>
+</div>
+
 <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
   <section id="view-home" class="space-y-10">
     <div id="hero" class="relative rounded-2xl overflow-hidden border border-edge bg-panel min-h-[340px]"></div>
+    <div id="continueBox"></div>
+    <!-- Espaço discreto de anúncio na Home -->
+    <div id="adSlotHome"></div>
     <div id="shelves" class="space-y-10"></div>
   </section>
 
@@ -82,7 +99,7 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
   <section id="view-adult" class="hidden space-y-6">
     <div>
       <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Seção +18</h1>
-      <p class="text-sm text-zinc-400 mt-1">Obras maduras: terror, violência e temas pesados. Os links levam às lojas oficiais brasileiras (Panini, JBC, NewPOP, Amazon BR), onde você confere se há edição traduzida.</p>
+      <p class="text-sm text-zinc-400 mt-1">Obras maduras: terror, violência e temas pesados. Os links levam às lojas oficiais brasileiras, onde você confere se há edição traduzida.</p>
     </div>
     <div id="adultChips" class="flex flex-wrap gap-2"></div>
     <div id="adultGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
@@ -93,22 +110,6 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
     <button type="button" onclick="goBack()" class="px-4 py-2 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-sm font-bold text-zinc-200 transition">&larr; Voltar</button>
     <div id="detailBox" class="space-y-6"></div>
   </section>
-
-  <section id="view-support" class="hidden">
-    <div class="rounded-2xl bg-panel border border-edge p-6 sm:p-8 space-y-5 max-w-2xl">
-      <span class="inline-flex px-3 py-1 rounded-full text-xs font-black bg-crimson/15 text-crimson border border-crimson/30">Apoie o RoninVerse</span>
-      <h1 class="text-2xl sm:text-3xl font-black text-white">Ajude a manter o portal no ar</h1>
-      <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">O RoninVerse é um catálogo que reúne informações e links para plataformas oficiais. Sua contribuição via Pix ajuda na curadoria e na manutenção do site.</p>
-      <div class="rounded-xl bg-[#0b0b11] border border-edge p-4 space-y-3">
-        <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Chave Pix (E-mail)</p>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <code class="text-sm sm:text-base font-bold text-white break-all">anjinhobh429@gmail.com</code>
-          <button type="button" onclick="copyPix()" class="px-4 py-2 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition shrink-0">Copiar Pix</button>
-        </div>
-        <p id="pixMsg" class="text-xs text-emerald-400 min-h-[1rem]"></p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="border-t border-edge bg-[#0b0b11] mt-12">
@@ -116,15 +117,15 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
     <div class="space-y-2.5">
       <p class="text-lg font-black text-crimson uppercase tracking-tight">RONINVERSE</p>
       <p class="text-zinc-400 leading-relaxed">Portal de busca e organização de mangás, manhwas e manhuas, com redirecionamento para plataformas oficiais e progresso salvo no navegador.</p>
+      <p class="text-xs text-zinc-300 font-semibold pt-1">Projeto independente criado e mantido por apenas uma pessoa.</p>
     </div>
     <div class="space-y-2">
       <p class="font-bold text-white uppercase text-xs tracking-wider">Navegação</p>
       <ul class="space-y-1.5 text-zinc-400">
-        <li><button onclick="go('home')" class="hover:text-white">Início</button></li>
-        <li><button onclick="go('catalog')" class="hover:text-white">Catálogo</button></li>
-        <li><button onclick="go('favorites')" class="hover:text-white">Favoritos</button></li>
-        <li><button onclick="go('adult')" class="hover:text-white">Seção +18</button></li>
-        <li><button onclick="go('support')" class="hover:text-white">Apoiar via Pix</button></li>
+        <li><button type="button" onclick="go('home')" class="hover:text-white transition">Início</button></li>
+        <li><button type="button" onclick="go('catalog')" class="hover:text-white transition">Catálogo</button></li>
+        <li><button type="button" onclick="go('favorites')" class="hover:text-white transition">Favoritos</button></li>
+        <li><button type="button" onclick="go('adult')" class="hover:text-white transition">Seção +18</button></li>
       </ul>
     </div>
     <div class="space-y-2">
@@ -134,31 +135,55 @@ body { background:#0b0b11; color:#f4f4f8; overflow-x:hidden; }
   </div>
 </footer>
 
+<!-- Modal de Boas-Vindas (apenas 1ª visita) -->
+<div id="welcomeModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 items-center justify-center">
+  <div class="w-full max-w-md rounded-2xl bg-panel border border-edge p-6 sm:p-7 shadow-2xl space-y-5 text-center">
+    <span class="inline-flex px-3 py-1 rounded-full text-xs font-black bg-crimson/15 text-crimson border border-crimson/30 uppercase tracking-wider">RoninVerse</span>
+    <h2 class="text-2xl font-black text-white tracking-tight">Bem-vindo ao RoninVerse!</h2>
+    <div class="space-y-2.5 text-sm text-zinc-300 leading-relaxed">
+      <p>Aqui você encontra um catálogo completo de <strong class="text-white">mangás, manhwas e manhuas</strong> com links diretos para plataformas e editoras oficiais.</p>
+      <p>O catálogo é <strong class="text-white">atualizado automaticamente toda semana</strong> via AniList, e seu progresso e favoritos ficam salvos no seu navegador.</p>
+      <p class="text-xs text-zinc-400 pt-1 border-t border-edge">Este é um projeto independente feito e mantido por apenas uma pessoa.</p>
+    </div>
+    <button type="button" onclick="closeWelcome()" class="w-full py-3 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition shadow-lg shadow-crimson/20">Começar a explorar</button>
+  </div>
+</div>
+
+<!-- Modal de confirmação de idade (+18) -->
 <div id="gate" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm p-4 items-center justify-center">
   <div class="w-full max-w-sm rounded-2xl bg-panel border border-edge p-6 shadow-2xl space-y-5 text-center">
     <span class="inline-flex px-3 py-1 rounded-full text-xs font-black bg-crimson/15 text-crimson border border-crimson/30">+18</span>
     <h2 class="text-xl font-black text-white">Você é maior de idade?</h2>
     <p class="text-sm text-zinc-300 leading-relaxed">Esta seção contém obras com conteúdo maduro. Confirme que você tem 18 anos ou mais para continuar.</p>
     <div class="flex gap-3">
-      <button onclick="denyAdult()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold text-white">Não</button>
-      <button onclick="confirmAdult()" class="flex-1 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white">Sim</button>
+      <button type="button" onclick="denyAdult()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold text-white">Não</button>
+      <button type="button" onclick="confirmAdult()" class="flex-1 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white">Sim</button>
     </div>
+  </div>
+</div>
+
+<!-- Message box modal (substitui alert nativo) -->
+<div id="msgModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-4 items-center justify-center">
+  <div class="w-full max-w-sm rounded-2xl bg-panel border border-edge p-6 shadow-2xl space-y-4 text-center">
+    <p id="msgText" class="text-sm text-zinc-200 leading-relaxed"></p>
+    <button type="button" onclick="closeMsg()" class="px-5 py-2 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">OK</button>
   </div>
 </div>
 
 <script>
 // ============================ CONFIG ============================
 const API = 'https://graphql.anilist.co';
-const PIX = 'anjinhobh429@gmail.com';
 const GENRES = { Action:'Ação', Adventure:'Aventura', Comedy:'Comédia', Drama:'Drama', Fantasy:'Fantasia', Horror:'Terror', 'Mahou Shoujo':'Mahou Shoujo', Mecha:'Mecha', Music:'Música', Mystery:'Mistério', Psychological:'Psicológico', Romance:'Romance', 'Sci-Fi':'Ficção Científica', 'Slice of Life':'Cotidiano', Sports:'Esportes', Supernatural:'Sobrenatural', Thriller:'Suspense' };
 const STATUS = { FINISHED:'Completo', RELEASING:'Em andamento', NOT_YET_RELEASED:'Em breve', CANCELLED:'Cancelado', HIATUS:'Em hiato' };
 const F = 'fragment F on Media{id isAdult title{romaji english} coverImage{large color} averageScore chapters status format countryOfOrigin genres}';
 const FMT = 'format_in:[MANGA,ONE_SHOT]';
-const NAV = [['home','Início'],['catalog','Catálogo'],['favorites','Favoritos'],['adult','+18'],['support','Apoiar']];
+const NAV = [['home','Início'],['catalog','Catálogo'],['favorites','Favoritos'],['adult','+18']];
 const ADULT_CHIPS = [
   { label:'Terror', genre:'Horror' }, { label:'Psicológico', genre:'Psychological' },
   { label:'Seinen', tag:'Seinen' }, { label:'Gore', tag:'Gore' }, { label:'Suspense', genre:'Thriller' }
 ];
+const PLATFORMS = ['Panini', 'JBC', 'NewPOP', 'Amazon BR', 'WEBTOON', 'MANGA Plus'];
+const BR_OK = /(mangaplus|webtoons\.com|panini|editorajbc|newpop|amazon\.com\.br)/i;
 
 // ============================ STATE / STORAGE ============================
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -168,13 +193,46 @@ function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch 
 let favs = load('rv_favs_v3', {});
 let progress = load('rv_prog_v3', {});
 let social = load('rv_social_v3', {});
+let trCache = load('rv_tr_v1', {});
 let adultOk = false;
 try { adultOk = sessionStorage.getItem('rv_adult_ok') === '1'; } catch (e) {}
 let view = 'home', prevView = 'home', detailId = null;
 let cat = { page: 1 }, adult = { page: 1, chip: 0 };
 let hero = { list: [], i: 0, timer: null };
+let commentSort = 'recent';
+let replyOpenIdx = null;
+let confirmDeleteKey = null;
 
 // ============================ HELPERS ============================
+function showMsg(txt) {
+  const m = document.getElementById('msgModal');
+  document.getElementById('msgText').textContent = txt;
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeMsg() {
+  const m = document.getElementById('msgModal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+}
+function openWelcomeIfNeeded() {
+  let seen = false;
+  try { seen = localStorage.getItem('rv_welcome_v1') === '1'; } catch (e) {}
+  if (!seen) {
+    const w = document.getElementById('welcomeModal');
+    if (w) { w.classList.remove('hidden'); w.classList.add('flex'); }
+  }
+}
+function closeWelcome() {
+  try { localStorage.setItem('rv_welcome_v1', '1'); } catch (e) {}
+  const w = document.getElementById('welcomeModal');
+  if (w) { w.classList.add('hidden'); w.classList.remove('flex'); }
+}
+function renderAdSlot(id, label) {
+  const title = label || 'Espaço reservado para anúncio — compatível com Google AdSense';
+  return '<div id="' + esc(id) + '" class="rounded-2xl border border-edge bg-[#0f0f17] px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">' +
+    '<span class="px-2 py-0.5 rounded bg-white/5 border border-edge text-[10px] font-bold tracking-widest text-zinc-400 uppercase shrink-0">PUBLICIDADE</span>' +
+    '<p class="text-xs text-zinc-400">' + esc(title) + '</p>' +
+  '</div>';
+}
 function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function titleOf(m) { return (m.title && (m.title.english || m.title.romaji)) || 'Sem título'; }
 function typeOf(m) { return m.countryOfOrigin === 'KR' ? 'Manhwa' : m.countryOfOrigin === 'CN' ? 'Manhua' : 'Mangá'; }
@@ -196,7 +254,7 @@ async function gql(query, variables, tries) {
 }
 
 function skeletons(n) { return Array.from({ length: n }, () => '<div class="rounded-xl overflow-hidden border border-edge"><div class="skel aspect-[2/3]"></div><div class="p-3"><div class="skel h-4 rounded"></div></div></div>').join(''); }
-function errorBox(fn) { return '<div class="col-span-full rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400 space-y-3"><p>Não foi possível carregar agora (o AniList pode estar limitando acessos).</p><button onclick="' + fn + '" class="px-4 py-2 rounded-xl bg-crimson text-sm font-bold text-white">Tentar de novo</button></div>'; }
+function errorBox(fn) { return '<div class="col-span-full rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400 space-y-3"><p>Não foi possível carregar agora (o AniList pode estar limitando acessos).</p><button type="button" onclick="' + fn + '" class="px-4 py-2 rounded-xl bg-crimson text-sm font-bold text-white">Tentar de novo</button></div>'; }
 
 function card(m, extra) {
   const c = m.coverImage || {};
@@ -213,21 +271,24 @@ function card(m, extra) {
     '</div></article>';
 }
 
+function snapCard(s) {
+  const cap = (progress[s.id] && progress[s.id].cap) || 0;
+  const pct = s.chapters ? Math.min(100, Math.round(cap / s.chapters * 100)) : 0;
+  return '<div class="space-y-2"><article onclick="openDetail(' + s.id + ')" class="cursor-pointer rounded-xl bg-panel border border-edge hover:border-crimson/70 overflow-hidden transition"><div class="relative aspect-[2/3]" style="background:' + esc(s.color || '#1e1b4b') + '"><img src="' + esc(s.cover) + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'" /><span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold uppercase text-white">' + esc(s.type) + '</span></div><div class="p-3"><h3 class="text-sm font-bold text-white clamp2">' + esc(s.title) + '</h3></div></article>' +
+    '<div class="rounded-xl bg-panel border border-edge p-2.5 text-xs space-y-1.5"><div class="flex justify-between text-zinc-300 font-semibold"><span>Cap. ' + cap + '</span><span>' + pct + '%</span></div><div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crimson" style="width:' + pct + '%"></div></div></div></div>';
+}
+
 function platformUrl(name, title) {
   const q = encodeURIComponent(title);
   return ({
     'MANGA Plus': 'https://mangaplus.shueisha.co.jp/search_result?keyword=' + q,
-    'VIZ': 'https://www.viz.com/search?search=' + q,
     'WEBTOON': 'https://www.webtoons.com/pt-br/search?keyword=' + q,
-    'Tapas': 'https://tapas.io/search?q=' + q,
     'Panini': 'https://panini.com.br/catalogsearch/result/?q=' + q,
     'JBC': 'https://editorajbc.com.br/?s=' + q,
     'NewPOP': 'https://newpop.com.br/?s=' + q,
-    'Amazon BR': 'https://www.amazon.com.br/s?k=' + q + '+mang%C3%A1',
-    'Kodansha': 'https://kodansha.us/search/?q=' + q
+    'Amazon BR': 'https://www.amazon.com.br/s?k=' + q + '+mang%C3%A1'
   })[name];
 }
-const PLATFORMS = ['MANGA Plus', 'VIZ', 'WEBTOON', 'Tapas', 'Panini', 'JBC', 'NewPOP', 'Amazon BR', 'Kodansha'];
 
 // ============================ NAVIGATION ============================
 function renderNav() {
@@ -238,21 +299,30 @@ function renderNav() {
 }
 function show(v) {
   view = v;
-  ['home','catalog','favorites','adult','detail','support'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
+  ['home','catalog','favorites','adult','detail'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
   renderNav();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function go(v) {
   if (v === 'adult' && !adultOk) { openGate(); return; }
-  if (v === 'detail') { show(v); return; }
   show(v);
-  if (v === 'home') loadHome();
+  if (v === 'home') { loadHome(); renderContinue(); }
   if (v === 'catalog') loadCatalog();
   if (v === 'favorites') renderFavs();
   if (v === 'adult') { renderChips(); loadAdult(); }
 }
 function goBack() { go(prevView === 'detail' ? 'home' : prevView); }
 function focusSearch() { go('catalog'); setTimeout(() => document.getElementById('fQ').focus(), 100); }
+
+// ============================ SURPREENDA-ME ============================
+async function randomPick() {
+  try {
+    const page = 1 + Math.floor(Math.random() * 400);
+    const d = await gql('query($p:Int){Page(page:$p,perPage:1){media(type:MANGA,isAdult:false,' + FMT + ',sort:POPULARITY_DESC){id}}}', { p: page });
+    const m = d.Page.media[0];
+    if (m) openDetail(m.id);
+  } catch (e) { showMsg('Não foi possível sortear agora. Tente de novo em instantes.'); }
+}
 
 // ============================ HOME ============================
 const SHELVES = [
@@ -265,8 +335,14 @@ const SHELVES = [
   { k:'fa', t:'FANTASIA', s:'Mundos mágicos, masmorras e reencarnações', a:'genre:"Fantasy",sort:POPULARITY_DESC', dot:'text-violet-400' },
   { k:'co', t:'COMÉDIA', s:'Para rir sem parar', a:'genre:"Comedy",sort:POPULARITY_DESC', dot:'text-yellow-300' }
 ];
+function renderContinue() {
+  const box = document.getElementById('continueBox');
+  const items = Object.keys(progress).map(id => progress[id]).filter(p => p && p.cap > 0 && p.snap).slice(-5).reverse();
+  box.innerHTML = items.length ? '<section class="space-y-4"><div><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="text-crimson">&#9679;</span>CONTINUE LENDO</h2><p class="text-xs sm:text-sm text-zinc-400">De onde você parou</p></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">' + items.map(p => snapCard(p.snap)).join('') + '</div></section>' : '';
+}
 async function loadHome() {
   const box = document.getElementById('shelves');
+  renderContinue();
   if (box.dataset.ok) { renderHero(); return; }
   document.getElementById('hero').innerHTML = '<div class="skel absolute inset-0"></div>';
   box.innerHTML = SHELVES.map(s => '<section class="space-y-4"><div class="skel h-6 w-48 rounded"></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">' + skeletons(5) + '</div></section>').join('');
@@ -275,7 +351,7 @@ async function loadHome() {
       SHELVES.map(s => s.k + ':Page(perPage:10){media(type:MANGA,isAdult:false,' + FMT + ',' + s.a + '){...F}}').join('') + '}' + F;
     const d = await gql(q);
     hero.list = d.h.media; hero.i = 0; renderHero();
-    box.innerHTML = SHELVES.map(s => '<section class="space-y-4"><div class="flex items-end justify-between gap-3"><div><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="' + s.dot + '">&#9679;</span>' + s.t + '</h2><p class="text-xs sm:text-sm text-zinc-400">' + s.s + '</p></div><button onclick="go(\'catalog\')" class="px-3.5 py-1.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-xs font-bold text-zinc-200 shrink-0">Ver mais</button></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">' + d[s.k].media.slice(0, 5).map(m => card(m)).join('') + '</div></section>').join('');
+    box.innerHTML = SHELVES.map(s => '<section class="space-y-4"><div class="flex items-end justify-between gap-3"><div><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="' + s.dot + '">&#9679;</span>' + s.t + '</h2><p class="text-xs sm:text-sm text-zinc-400">' + s.s + '</p></div><button type="button" onclick="go(\'catalog\')" class="px-3.5 py-1.5 rounded-xl bg-panel border border-edge hover:border-crimson/70 text-xs font-bold text-zinc-200 shrink-0">Ver mais</button></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">' + d[s.k].media.slice(0, 5).map(m => card(m)).join('') + '</div></section>').join('');
     box.dataset.ok = '1';
   } catch (e) {
     document.getElementById('hero').innerHTML = '';
@@ -296,9 +372,9 @@ function renderHero() {
         '<div class="flex flex-wrap items-center justify-center md:justify-start gap-2"><span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-white/10">' + typeOf(m) + '</span><span class="px-2.5 py-0.5 rounded-md text-[11px] bg-white/5 text-zinc-300">' + esc(STATUS[m.status] || '') + '</span><span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold text-amber-400 bg-white/5">&#9733; ' + score(m) + '</span></div>' +
         '<h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">' + esc(titleOf(m)) + '</h1>' +
         '<p class="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed clamp3">' + esc(desc) + '</p>' +
-        '<div class="flex flex-wrap items-center justify-center md:justify-start gap-3"><button onclick="openDetail(' + m.id + ')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white">Ver detalhes</button></div>' +
+        '<div class="flex flex-wrap items-center justify-center md:justify-start gap-3"><button type="button" onclick="openDetail(' + m.id + ')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white">Ver detalhes</button></div>' +
       '</div></div>' +
-    '<div class="relative flex items-center justify-center gap-2 pb-4">' + hero.list.map((_, i) => '<button onclick="heroTo(' + i + ')" aria-label="Slide ' + (i + 1) + '" class="h-2 rounded-full transition-all ' + (i === hero.i % hero.list.length ? 'w-7 bg-crimson' : 'w-2 bg-white/25') + '"></button>').join('') + '</div>';
+    '<div class="relative flex items-center justify-center gap-2 pb-4">' + hero.list.map((_, i) => '<button type="button" onclick="heroTo(' + i + ')" aria-label="Slide ' + (i + 1) + '" class="h-2 rounded-full transition-all ' + (i === hero.i % hero.list.length ? 'w-7 bg-crimson' : 'w-2 bg-white/25') + '"></button>').join('') + '</div>';
   clearInterval(hero.timer);
   hero.timer = setInterval(() => { if (view === 'home') { hero.i++; renderHero(); } }, 8000);
 }
@@ -335,9 +411,9 @@ async function loadCatalog() {
 function catPage(n) { cat.page = Math.max(1, n); loadCatalog(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function pager(id, page, hasNext, fn) {
   document.getElementById(id).innerHTML =
-    '<button ' + (page <= 1 ? 'disabled' : '') + ' onclick="' + fn + '(' + (page - 1) + ')" class="px-4 py-2 rounded-xl bg-panel border border-edge text-sm font-bold ' + (page <= 1 ? 'opacity-40' : 'hover:border-crimson/70') + '">&larr; Anterior</button>' +
+    '<button type="button" ' + (page <= 1 ? 'disabled' : '') + ' onclick="' + fn + '(' + (page - 1) + ')" class="px-4 py-2 rounded-xl bg-panel border border-edge text-sm font-bold ' + (page <= 1 ? 'opacity-40' : 'hover:border-crimson/70') + '">&larr; Anterior</button>' +
     '<span class="text-sm font-semibold text-zinc-300">Página ' + page + '</span>' +
-    '<button ' + (hasNext ? '' : 'disabled') + ' onclick="' + fn + '(' + (page + 1) + ')" class="px-4 py-2 rounded-xl bg-panel border border-edge text-sm font-bold ' + (hasNext ? 'hover:border-crimson/70' : 'opacity-40') + '">Próxima &rarr;</button>';
+    '<button type="button" ' + (hasNext ? '' : 'disabled') + ' onclick="' + fn + '(' + (page + 1) + ')" class="px-4 py-2 rounded-xl bg-panel border border-edge text-sm font-bold ' + (hasNext ? 'hover:border-crimson/70' : 'opacity-40') + '">Próxima &rarr;</button>';
 }
 
 // ============================ ADULT (+18) ============================
@@ -346,7 +422,7 @@ function closeGate() { const g = document.getElementById('gate'); g.classList.ad
 function confirmAdult() { adultOk = true; try { sessionStorage.setItem('rv_adult_ok', '1'); } catch (e) {} closeGate(); go('adult'); }
 function denyAdult() { closeGate(); go('catalog'); }
 function renderChips() {
-  document.getElementById('adultChips').innerHTML = ADULT_CHIPS.map((c, i) => '<button onclick="setChip(' + i + ')" class="px-4 py-2 rounded-xl text-sm font-bold border ' + (i === adult.chip ? 'bg-crimson border-crimson text-white' : 'bg-panel border-edge text-zinc-300 hover:text-white') + '">' + c.label + '</button>').join('');
+  document.getElementById('adultChips').innerHTML = ADULT_CHIPS.map((c, i) => '<button type="button" onclick="setChip(' + i + ')" class="px-4 py-2 rounded-xl text-sm font-bold border ' + (i === adult.chip ? 'bg-crimson border-crimson text-white' : 'bg-panel border-edge text-zinc-300 hover:text-white') + '">' + c.label + '</button>').join('');
 }
 function setChip(i) { adult.chip = i; adult.page = 1; renderChips(); loadAdult(); }
 async function loadAdult() {
@@ -368,18 +444,98 @@ function renderFavs() {
   if (!ids.length) { grid.innerHTML = '<div class="col-span-full rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400">Você ainda não favoritou obras nem salvou progresso.</div>'; return; }
   grid.innerHTML = ids.map(id => {
     const s = favs[id] || (progress[id] && progress[id].snap);
-    if (!s) return '';
-    const cap = (progress[id] && progress[id].cap) || 0;
-    const pct = s.chapters ? Math.min(100, Math.round(cap / s.chapters * 100)) : 0;
-    return '<div class="space-y-2"><article onclick="openDetail(' + s.id + ')" class="cursor-pointer rounded-xl bg-panel border border-edge hover:border-crimson/70 overflow-hidden transition"><div class="relative aspect-[2/3]" style="background:' + esc(s.color || '#1e1b4b') + '"><img src="' + esc(s.cover) + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'" /><span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold uppercase text-white">' + esc(s.type) + '</span></div><div class="p-3"><h3 class="text-sm font-bold text-white clamp2">' + esc(s.title) + '</h3></div></article>' +
-      '<div class="rounded-xl bg-panel border border-edge p-2.5 text-xs space-y-1.5"><div class="flex justify-between text-zinc-300 font-semibold"><span>Cap. ' + cap + '</span><span>' + pct + '%</span></div><div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crimson" style="width:' + pct + '%"></div></div></div></div>';
+    return s ? snapCard(s) : '';
   }).join('');
 }
 
-// ============================ DETAIL ============================
+// ============================ DETAIL & COMMENTS ============================
+function ensureSocial(id) {
+  if (!social[id]) social[id] = { rating: 0, comments: [] };
+  if (!Array.isArray(social[id].comments)) social[id].comments = [];
+  social[id].comments.forEach(function (c) {
+    if (typeof c.likes !== 'number') c.likes = 0;
+    if (typeof c.liked !== 'boolean') c.liked = false;
+    if (!Array.isArray(c.replies)) c.replies = [];
+  });
+  return social[id];
+}
+
+function updateCharCount() {
+  const ta = document.getElementById('cText');
+  const cnt = document.getElementById('cCharCount');
+  if (ta && cnt) cnt.textContent = ta.value.length + '/600';
+}
+
+function setCommentSort(mode) {
+  commentSort = mode;
+  replyOpenIdx = null;
+  confirmDeleteKey = null;
+  if (window.__cur) renderDetail(window.__cur);
+}
+
+function toggleReplyBox(origIdx) {
+  replyOpenIdx = (replyOpenIdx === origIdx) ? null : origIdx;
+  confirmDeleteKey = null;
+  if (window.__cur) renderDetail(window.__cur);
+}
+
+function askDeleteComment(key) {
+  confirmDeleteKey = (confirmDeleteKey === key) ? null : key;
+  if (window.__cur) renderDetail(window.__cur);
+}
+
+function toggleLikeComment(id, origIdx) {
+  const sc = ensureSocial(id);
+  const c = sc.comments[origIdx];
+  if (!c) return;
+  c.liked = !c.liked;
+  c.likes = Math.max(0, (c.likes || 0) + (c.liked ? 1 : -1));
+  save('rv_social_v3', social);
+  renderDetail(window.__cur);
+}
+
+function addReply(id, origIdx) {
+  const nameEl = document.getElementById('rName-' + origIdx);
+  const textEl = document.getElementById('rText-' + origIdx);
+  const text = textEl ? textEl.value.trim() : '';
+  const name = (nameEl && nameEl.value.trim()) || 'Leitor';
+  if (!text) {
+    showMsg('Escreva uma resposta antes de publicar.');
+    return;
+  }
+  const sc = ensureSocial(id);
+  const c = sc.comments[origIdx];
+  if (!c) return;
+  c.replies.push({ name: name, text: text, date: new Date().toLocaleDateString('pt-BR') });
+  replyOpenIdx = null;
+  save('rv_social_v3', social);
+  renderDetail(window.__cur);
+}
+
+function delReply(id, origIdx, replyIdx) {
+  const sc = ensureSocial(id);
+  const c = sc.comments[origIdx];
+  if (!c || !c.replies) return;
+  c.replies.splice(replyIdx, 1);
+  confirmDeleteKey = null;
+  save('rv_social_v3', social);
+  renderDetail(window.__cur);
+}
+
+function renderStarsBadge(rating) {
+  if (!rating || rating < 1) return '';
+  let out = '';
+  for (let i = 1; i <= 5; i++) {
+    out += '<span class="' + (i <= rating ? 'text-amber-400' : 'text-zinc-700') + '">&#9733;</span>';
+  }
+  return '<span class="inline-flex items-center gap-0.5 text-xs ml-1.5" title="Sua avaliação nesta obra">' + out + '</span>';
+}
+
 async function openDetail(id) {
   if (view !== 'detail') prevView = view;
   detailId = id;
+  replyOpenIdx = null;
+  confirmDeleteKey = null;
   const box = document.getElementById('detailBox');
   box.innerHTML = '<div class="skel h-72 rounded-2xl"></div><div class="skel h-40 rounded-2xl"></div>';
   show('detail');
@@ -389,22 +545,85 @@ async function openDetail(id) {
     if (m.isAdult) { box.innerHTML = '<div class="rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400">Esta obra não está disponível no RoninVerse.</div>'; return; }
     renderDetail(m);
   } catch (e) {
-    box.innerHTML = '<div class="rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400 space-y-3"><p>Não foi possível carregar esta obra agora.</p><button onclick="openDetail(' + id + ')" class="px-4 py-2 rounded-xl bg-crimson text-sm font-bold text-white">Tentar de novo</button></div>';
+    box.innerHTML = '<div class="rounded-2xl bg-panel border border-edge p-8 text-center text-zinc-400 space-y-3"><p>Não foi possível carregar esta obra agora.</p><button type="button" onclick="openDetail(' + id + ')" class="px-4 py-2 rounded-xl bg-crimson text-sm font-bold text-white">Tentar de novo</button></div>';
   }
 }
+
 function renderDetail(m) {
   const t = titleOf(m), c = m.coverImage || {}, id = m.id;
   const isFav = !!favs[id], cap = (progress[id] && progress[id].cap) || 0, total = m.chapters || 0;
   const pct = total ? Math.min(100, Math.round(cap / total * 100)) : 0;
-  const sc = social[id] || { rating: 0, comments: [] };
+  const sc = ensureSocial(id);
   const staff = (m.staff && m.staff.edges || []).map(e => esc(e.node.name.full) + ' <span class="text-zinc-500">(' + esc(e.role) + ')</span>').join(' • ');
   const tags = (m.tags || []).filter(x => !x.isMediaSpoiler).slice(0, 8).map(x => '<span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-zinc-300">' + esc(x.name) + '</span>').join('');
-  const official = (m.externalLinks || []).filter(l => !l.isDisabled && l.type === 'STREAMING').map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-crimson/10 border border-crimson/40 hover:border-crimson transition"><span class="font-bold text-sm text-white">' + esc(l.site) + '</span><span class="text-xs text-crimson font-bold">Link oficial &rarr;</span></a>').join('');
+  const official = (m.externalLinks || []).filter(l => !l.isDisabled && l.type === 'STREAMING' && BR_OK.test(l.url)).map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-crimson/10 border border-crimson/40 hover:border-crimson transition"><span class="font-bold text-sm text-white">' + esc(l.site) + '</span><span class="text-xs text-crimson font-bold">Link oficial &rarr;</span></a>').join('');
   const stores = PLATFORMS.map(p => '<a href="' + esc(platformUrl(p, t)) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0b0b11] border border-edge hover:border-crimson/70 transition"><span class="font-bold text-sm text-white">' + p + '</span><span class="text-zinc-400 text-xs">Buscar &rarr;</span></a>').join('');
   const recs = (m.recommendations && m.recommendations.nodes || []).map(n => n.mediaRecommendation).filter(r => r && !r.isAdult);
   const alt = [m.title.native].concat(m.synonyms || []).filter(Boolean).slice(0, 3).map(esc).join(' • ');
-  const stars = [1,2,3,4,5].map(n => '<button onclick="rate(' + id + ',' + n + ')" class="text-2xl transition ' + (n <= sc.rating ? 'text-amber-400' : 'text-zinc-600 hover:text-amber-300') + '" aria-label="' + n + ' estrelas">&#9733;</button>').join('');
-  const comments = sc.comments.length ? sc.comments.map((c2, i) => '<div class="rounded-xl bg-[#0b0b11] border border-edge p-4 space-y-1"><div class="flex justify-between gap-2"><p class="text-sm font-bold text-white">' + esc(c2.name) + ' <span class="text-[11px] text-zinc-500 font-normal">' + esc(c2.date) + '</span></p><button onclick="delComment(' + id + ',' + i + ')" class="text-xs text-zinc-500 hover:text-rose-400">Excluir</button></div><p class="text-sm text-zinc-200 leading-relaxed">' + esc(c2.text) + '</p></div>').join('') : '<p class="text-sm text-zinc-500">Nenhum comentário ainda. Seja o primeiro!</p>';
+  const stars = [1,2,3,4,5].map(n => '<button type="button" onclick="rate(' + id + ',' + n + ')" class="text-2xl transition ' + (n <= sc.rating ? 'text-amber-400' : 'text-zinc-600 hover:text-amber-300') + '" aria-label="' + n + ' estrelas">&#9733;</button>').join('');
+
+  // Ordenação dos comentários preservando o índice original para curtir/responder/excluir
+  const indexed = sc.comments.map((cm, origIdx) => ({ cm, origIdx }));
+  if (commentSort === 'likes') {
+    indexed.sort((a, b) => (b.cm.likes || 0) - (a.cm.likes || 0));
+  }
+
+  const commentsHtml = indexed.length ? indexed.map(({ cm, origIdx }) => {
+    const delKey = 'c-' + origIdx;
+    const isConfirming = confirmDeleteKey === delKey;
+    const repliesHtml = (cm.replies || []).length
+      ? '<div class="mt-3 pl-4 border-l-2 border-edge space-y-2.5">' + cm.replies.map((rp, rIdx) => {
+          const rDelKey = 'r-' + origIdx + '-' + rIdx;
+          const rConfirm = confirmDeleteKey === rDelKey;
+          return '<div class="rounded-lg bg-panel/80 border border-edge/70 p-3 space-y-1">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<p class="text-xs font-bold text-zinc-200">' + esc(rp.name) + ' <span class="text-[11px] text-zinc-500 font-normal">' + esc(rp.date) + '</span></p>' +
+              (rConfirm
+                ? '<div class="flex items-center gap-1.5 text-[11px]"><button type="button" onclick="delReply(' + id + ',' + origIdx + ',' + rIdx + ')" class="text-rose-400 font-bold hover:underline">Confirmar</button><button type="button" onclick="askDeleteComment(\'' + rDelKey + '\')" class="text-zinc-400 hover:text-white">Cancelar</button></div>'
+                : '<button type="button" onclick="askDeleteComment(\'' + rDelKey + '\')" class="text-[11px] text-zinc-500 hover:text-rose-400 transition">Excluir</button>'
+              ) +
+            '</div>' +
+            '<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">' + esc(rp.text) + '</p>' +
+          '</div>';
+        }).join('') + '</div>'
+      : '';
+
+    const replyBoxHtml = replyOpenIdx === origIdx
+      ? '<div class="mt-3 pl-4 border-l-2 border-crimson/50 space-y-2">' +
+          '<input id="rName-' + origIdx + '" maxlength="24" placeholder="Seu apelido" class="w-full sm:w-52 rounded-lg bg-panel border border-edge px-3 py-1.5 text-xs text-white focus:border-crimson focus:outline-none" />' +
+          '<textarea id="rText-' + origIdx + '" rows="2" maxlength="400" placeholder="Escreva uma resposta para ' + esc(cm.name) + '..." class="w-full rounded-lg bg-panel border border-edge p-2.5 text-xs sm:text-sm text-white focus:border-crimson focus:outline-none"></textarea>' +
+          '<div class="flex items-center gap-2">' +
+            '<button type="button" onclick="addReply(' + id + ',' + origIdx + ')" class="px-3.5 py-1.5 rounded-lg bg-crimson hover:bg-rose-600 text-xs font-bold text-white transition">Enviar resposta</button>' +
+            '<button type="button" onclick="toggleReplyBox(' + origIdx + ')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-zinc-300 transition">Cancelar</button>' +
+          '</div>' +
+        '</div>'
+      : '';
+
+    return '<div class="rounded-xl bg-[#0b0b11] border border-edge p-4 space-y-2">' +
+      '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<div class="flex items-center flex-wrap gap-1">' +
+          '<p class="text-sm font-bold text-white">' + esc(cm.name) + '</p>' +
+          renderStarsBadge(sc.rating) +
+          '<span class="text-[11px] text-zinc-500 font-normal ml-1">' + esc(cm.date) + '</span>' +
+        '</div>' +
+        (isConfirming
+          ? '<div class="flex items-center gap-2 text-xs"><span class="text-zinc-400">Excluir?</span><button type="button" onclick="delComment(' + id + ',' + origIdx + ')" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold hover:bg-rose-500">Sim</button><button type="button" onclick="askDeleteComment(\'' + delKey + '\')" class="px-2 py-0.5 rounded bg-white/10 text-zinc-300 hover:bg-white/20">Não</button></div>'
+          : '<button type="button" onclick="askDeleteComment(\'' + delKey + '\')" class="text-xs text-zinc-500 hover:text-rose-400 transition">Excluir</button>'
+        ) +
+      '</div>' +
+      '<p class="text-sm text-zinc-200 leading-relaxed whitespace-pre-line">' + esc(cm.text) + '</p>' +
+      '<div class="flex items-center gap-3 pt-1">' +
+        '<button type="button" onclick="toggleLikeComment(' + id + ',' + origIdx + ')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ' + (cm.liked ? 'bg-crimson/15 border-crimson/50 text-crimson' : 'bg-white/5 border-edge text-zinc-300 hover:text-white hover:bg-white/10') + '">' +
+          '<span>&#128077;</span><span>' + (cm.likes || 0) + '</span>' +
+        '</button>' +
+        '<button type="button" onclick="toggleReplyBox(' + origIdx + ')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-edge text-zinc-300 hover:text-white hover:bg-white/10 transition">' +
+          'Responder' + ((cm.replies || []).length ? ' (' + cm.replies.length + ')' : '') +
+        '</button>' +
+      '</div>' +
+      replyBoxHtml +
+      repliesHtml +
+    '</div>';
+  }).join('') : '<p class="text-sm text-zinc-500">Nenhum comentário ainda. Seja o primeiro!</p>';
 
   document.getElementById('detailBox').innerHTML =
     '<div class="relative rounded-2xl overflow-hidden border border-edge bg-panel">' +
@@ -417,45 +636,123 @@ function renderDetail(m) {
           (alt ? '<p class="text-xs text-zinc-400">' + alt + '</p>' : '') +
           '<div class="flex flex-wrap gap-2">' + (m.genres || []).map(g => '<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson/15 text-crimson border border-crimson/30">' + esc(pt(g)) + '</span>').join('') + '</div>' +
           '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Capítulos</p><p class="font-bold">' + (m.chapters || '–') + '</p></div><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Volumes</p><p class="font-bold">' + (m.volumes || '–') + '</p></div><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Ano</p><p class="font-bold">' + ((m.startDate && m.startDate.year) || '–') + '</p></div><div class="rounded-xl bg-[#0b0b11] border border-edge p-3"><p class="text-[11px] text-zinc-400">Popularidade</p><p class="font-bold">' + (m.popularity ? m.popularity.toLocaleString('pt-BR') : '–') + '</p></div></div>' +
-          '<div><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200 mb-1.5">Sinopse</h2><p class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">' + (esc(cleanDesc(m.description)) || 'Sinopse indisponível.') + '</p><p class="text-[11px] text-zinc-500 mt-1">Sinopse original em inglês, fornecida pelo AniList.</p></div>' +
+          '<div><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200 mb-1.5">Sinopse</h2><p id="desc" class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">' + (esc(cleanDesc(m.description)) || 'Sinopse indisponível.') + '</p><p id="descNote" class="text-[11px] text-zinc-500 mt-1"></p></div>' +
           (staff ? '<p class="text-xs text-zinc-300"><span class="text-zinc-500">Equipe:</span> ' + staff + '</p>' : '') +
           (tags ? '<div class="flex flex-wrap gap-2">' + tags + '</div>' : '') +
-          '<div class="flex flex-wrap gap-3 pt-1"><button onclick="toggleFav(' + id + ')" class="px-4 py-2.5 rounded-xl border text-sm font-bold transition ' + (isFav ? 'bg-crimson/20 border-crimson text-crimson' : 'bg-white/5 border-edge text-zinc-200 hover:bg-white/10') + '">' + (isFav ? '★ Favoritado' : '☆ Favoritar') + '</button></div>' +
+          '<div class="flex flex-wrap gap-3 pt-1"><button type="button" onclick="toggleFav(' + id + ')" class="px-4 py-2.5 rounded-xl border text-sm font-bold transition ' + (isFav ? 'bg-crimson/20 border-crimson text-crimson' : 'bg-white/5 border-edge text-zinc-200 hover:bg-white/10') + '">' + (isFav ? '★ Favoritado' : '☆ Favoritar') + '</button><button type="button" onclick="shareWork(' + id + ')" class="px-4 py-2.5 rounded-xl border border-edge bg-white/5 hover:bg-white/10 text-sm font-bold text-zinc-200 transition">&#128279; Compartilhar</button></div><p id="shareMsg" class="text-xs text-emerald-400 min-h-[1rem]"></p>' +
         '</div></div></div>' +
     '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">' +
       '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4"><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Onde ler oficialmente</h2>' + (official ? '<div class="space-y-2.5">' + official + '</div>' : '') + '<p class="text-xs text-zinc-400">Buscar nas lojas e plataformas oficiais:</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + stores + '</div></div>' +
       '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-4"><div class="flex items-center justify-between"><h2 class="text-sm font-black uppercase tracking-wider text-zinc-200">Progresso de leitura</h2><span class="text-xs font-bold text-crimson">' + pct + '%</span></div>' +
-        '<div class="flex items-center gap-2"><button onclick="stepProg(' + id + ',-1)" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 font-black text-lg">-1</button><input type="number" min="0" value="' + cap + '" onchange="setProg(' + id + ',this.value)" class="flex-1 h-11 rounded-xl bg-[#0b0b11] border border-edge px-3 text-center font-bold text-white focus:border-crimson focus:outline-none" /><button onclick="stepProg(' + id + ',1)" class="w-11 h-11 rounded-xl bg-crimson hover:bg-rose-600 font-black text-lg">+1</button></div>' +
+        '<div class="flex items-center gap-2"><button type="button" onclick="stepProg(' + id + ',-1)" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 font-black text-lg">-1</button><input type="number" min="0" value="' + cap + '" onchange="setProg(' + id + ',this.value)" class="flex-1 h-11 rounded-xl bg-[#0b0b11] border border-edge px-3 text-center font-bold text-white focus:border-crimson focus:outline-none" /><button type="button" onclick="stepProg(' + id + ',1)" class="w-11 h-11 rounded-xl bg-crimson hover:bg-rose-600 font-black text-lg">+1</button></div>' +
         '<div class="h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crimson transition-all" style="width:' + pct + '%"></div></div><p class="text-xs text-zinc-400">Salvo apenas no seu navegador.</p></div>' +
     '</div>' +
-    '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-edge pb-4"><div><h2 class="text-lg font-black text-white">Sua avaliação &amp; comentários</h2><p class="text-xs text-zinc-400">Avaliações e comentários ficam salvos só neste navegador.</p></div><div class="flex items-center gap-1">' + stars + '</div></div>' +
-      '<div class="space-y-2.5"><input id="cName" maxlength="24" placeholder="Seu apelido" class="w-full sm:w-60 rounded-xl bg-[#0b0b11] border border-edge px-3.5 py-2 text-sm text-white focus:border-crimson focus:outline-none" /><textarea id="cText" rows="3" maxlength="600" placeholder="Escreva sua opinião sobre ' + esc(t) + '..." class="w-full rounded-xl bg-[#0b0b11] border border-edge p-3.5 text-sm text-white focus:border-crimson focus:outline-none"></textarea><button onclick="addComment(' + id + ')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white">Publicar comentário</button></div>' +
-      '<div class="space-y-3">' + comments + '</div></div>' +
+    '<div class="bg-panel border border-edge rounded-2xl p-5 sm:p-6 space-y-5">' +
+      '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-edge pb-4">' +
+        '<div><h2 class="text-lg font-black text-white">Sua avaliação &amp; comentários</h2><p class="text-xs text-zinc-400">Avaliações e comentários ficam salvos apenas neste navegador (sem servidor).</p></div>' +
+        '<div class="flex items-center gap-1">' + stars + '</div>' +
+      '</div>' +
+      '<div class="space-y-2.5">' +
+        '<input id="cName" maxlength="24" placeholder="Seu apelido" class="w-full sm:w-60 rounded-xl bg-[#0b0b11] border border-edge px-3.5 py-2 text-sm text-white focus:border-crimson focus:outline-none" />' +
+        '<textarea id="cText" rows="3" maxlength="600" oninput="updateCharCount()" placeholder="Escreva sua opinião sobre ' + esc(t) + '..." class="w-full rounded-xl bg-[#0b0b11] border border-edge p-3.5 text-sm text-white focus:border-crimson focus:outline-none"></textarea>' +
+        '<div class="flex flex-wrap items-center justify-between gap-3">' +
+          '<button type="button" onclick="addComment(' + id + ')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Publicar comentário</button>' +
+          '<span id="cCharCount" class="text-xs font-semibold text-zinc-400">0/600</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-edge">' +
+        '<p class="text-xs font-bold text-zinc-400 uppercase tracking-wider">' + sc.comments.length + ' comentário' + (sc.comments.length === 1 ? '' : 's') + '</p>' +
+        '<select onchange="setCommentSort(this.value)" class="rounded-lg bg-[#0b0b11] border border-edge px-3 py-1.5 text-xs font-semibold text-zinc-200 focus:border-crimson focus:outline-none">' +
+          '<option value="recent"' + (commentSort === 'recent' ? ' selected' : '') + '>Mais recentes</option>' +
+          '<option value="likes"' + (commentSort === 'likes' ? ' selected' : '') + '>Mais curtidos</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="space-y-3">' + commentsHtml + '</div>' +
+    '</div>' +
+    renderAdSlot('adSlotDetail', 'Espaço reservado para anúncio — compatível com Google AdSense') +
     (recs.length ? '<section class="space-y-4"><h2 class="text-lg font-black">Quem leu também gostou</h2><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">' + recs.map(r => card(r)).join('') + '</div></section>' : '');
   window.__cur = m;
+  translateDesc(m);
 }
 function toggleFav(id) { if (favs[id]) delete favs[id]; else favs[id] = snap(window.__cur); save('rv_favs_v3', favs); renderDetail(window.__cur); }
 function setProg(id, v) { const n = Math.max(0, parseInt(v, 10) || 0); progress[id] = { cap: n, snap: snap(window.__cur) }; save('rv_prog_v3', progress); renderDetail(window.__cur); }
 function stepProg(id, d) { setProg(id, ((progress[id] && progress[id].cap) || 0) + d); }
-function rate(id, n) { social[id] = social[id] || { rating: 0, comments: [] }; social[id].rating = n; save('rv_social_v3', social); renderDetail(window.__cur); }
+function rate(id, n) { const sc = ensureSocial(id); sc.rating = n; save('rv_social_v3', social); renderDetail(window.__cur); }
 function addComment(id) {
-  const text = document.getElementById('cText').value.trim(), name = document.getElementById('cName').value.trim() || 'Leitor';
-  if (!text) return;
-  social[id] = social[id] || { rating: 0, comments: [] };
-  social[id].comments.unshift({ name, text, date: new Date().toLocaleDateString('pt-BR') });
-  save('rv_social_v3', social); renderDetail(window.__cur);
+  const text = document.getElementById('cText').value.trim();
+  const name = document.getElementById('cName').value.trim() || 'Leitor';
+  if (!text) {
+    showMsg('Escreva um comentário antes de publicar.');
+    return;
+  }
+  const sc = ensureSocial(id);
+  sc.comments.unshift({ name, text, date: new Date().toLocaleDateString('pt-BR'), likes: 0, liked: false, replies: [] });
+  save('rv_social_v3', social);
+  renderDetail(window.__cur);
 }
-function delComment(id, i) { social[id].comments.splice(i, 1); save('rv_social_v3', social); renderDetail(window.__cur); }
-
-// ============================ MISC ============================
-function copyPix() {
-  const msg = document.getElementById('pixMsg');
-  const done = () => { msg.textContent = 'Chave Pix copiada: ' + PIX; };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PIX).then(done, () => { msg.textContent = 'Chave Pix: ' + PIX; });
-  else { const t = document.createElement('textarea'); t.value = PIX; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'Chave Pix: ' + PIX; } document.body.removeChild(t); }
+function delComment(id, origIdx) {
+  const sc = ensureSocial(id);
+  sc.comments.splice(origIdx, 1);
+  confirmDeleteKey = null;
+  save('rv_social_v3', social);
+  renderDetail(window.__cur);
 }
 
-document.addEventListener('DOMContentLoaded', function () { initGenreSelect(); renderNav(); loadHome(); });
+// ============================ COMPARTILHAR ============================
+function shareWork(id) {
+  const url = location.origin + location.pathname + '?obra=' + id;
+  const msg = document.getElementById('shareMsg');
+  const title = titleOf(window.__cur);
+  if (navigator.share) { navigator.share({ title: title + ' no RoninVerse', url }).catch(() => {}); return; }
+  const t = document.createElement('textarea');
+  t.value = url;
+  document.body.appendChild(t);
+  t.select();
+  try { document.execCommand('copy'); msg.textContent = 'Link copiado!'; } catch (e) { msg.textContent = url; }
+  document.body.removeChild(t);
+}
+
+// ============================ TRADUÇÃO PT-BR ============================
+async function trPT(text) {
+  const parts = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text], chunks = [];
+  let cur = '';
+  parts.forEach(p => { if ((cur + p).length > 450) { if (cur) chunks.push(cur); cur = p.slice(0, 450); } else cur += p; });
+  if (cur) chunks.push(cur);
+  const out = [];
+  for (const c of chunks) {
+    const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(c) + '&langpair=en|pt-BR');
+    const j = await r.json();
+    const t = j && j.responseData && j.responseData.translatedText;
+    if (!t || Number(j.responseStatus) !== 200 || /MYMEMORY WARNING/i.test(t)) return null;
+    out.push(t);
+  }
+  return out.join(' ');
+}
+async function translateDesc(m) {
+  const el = document.getElementById('desc'), note = document.getElementById('descNote');
+  const text = cleanDesc(m.description);
+  if (!el || !text) return;
+  if (trCache[m.id]) { el.textContent = trCache[m.id]; note.textContent = 'Tradução automática para o português.'; return; }
+  note.textContent = 'Traduzindo sinopse para o português...';
+  try {
+    const t = await trPT(text);
+    if (detailId !== m.id) return;
+    if (t) { trCache[m.id] = t; save('rv_tr_v1', trCache); el.textContent = t; note.textContent = 'Tradução automática para o português.'; }
+    else note.textContent = 'Sinopse em inglês (limite diário de tradução atingido).';
+  } catch (e) { note.textContent = 'Sinopse em inglês (tradução indisponível agora).'; }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const adHome = document.getElementById('adSlotHome');
+  if (adHome) adHome.innerHTML = renderAdSlot('adSlotHomeInner', 'Espaço reservado para anúncio — compatível com Google AdSense');
+  initGenreSelect();
+  renderNav();
+  loadHome();
+  openWelcomeIfNeeded();
+  const obra = parseInt(new URLSearchParams(location.search).get('obra'), 10);
+  if (obra) openDetail(obra);
+});
 </script>
 </body>
 </html>
+```
