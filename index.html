@@ -91,6 +91,11 @@ html:not(.dark) .shadow-2xl { box-shadow: 0 20px 40px rgba(0, 0, 0, .18); }
 html:not(.dark) .theme-ico-sun { display: block; }
 html:not(.dark) .theme-ico-moon { display: none; }
 @keyframes sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+article.group { transition: transform .2s, box-shadow .2s; }
+article.group:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(230, 36, 61, .18); }
+.fact-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+.fact-card:hover { transform: translateY(-3px); border-color: rgba(230, 36, 61, .6); box-shadow: 0 12px 28px rgba(230, 36, 61, .15); }
+#hero { box-shadow: 0 20px 50px rgba(230, 36, 61, .12); }
 </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crimson selection:text-white">
@@ -144,6 +149,7 @@ html:not(.dark) .theme-ico-moon { display: none; }
 <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 min-w-0">
   <section id="view-home" class="space-y-10 min-w-0">
     <div id="hero" class="relative rounded-2xl overflow-hidden border border-edge bg-panel min-h-[340px]"></div>
+    <div id="factBox" class="min-w-0"></div>
     <div id="continueBox" class="min-w-0"></div>
     <div id="shelves" class="space-y-10 min-w-0"></div>
   </section>
@@ -204,6 +210,28 @@ html:not(.dark) .theme-ico-moon { display: none; }
     <div id="adultPager" class="flex items-center justify-center gap-3 pt-2"></div>
   </section>
 
+
+  <section id="view-facts" class="hidden space-y-6 min-w-0">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Curiosidades &amp; Cultura</h1>
+      <p class="text-sm text-zinc-400 mt-1">Origens, formatos e bastidores do mundo dos mangás, manhwas e manhuas.</p>
+    </div>
+    <div id="factChips" class="flex flex-wrap gap-2"></div>
+    <div id="factGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0"></div>
+    <div class="space-y-4 pt-4 border-t border-edge">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black tracking-tight">Explore na Wikipédia</h2>
+        <p class="text-sm text-zinc-400 mt-1">Busque qualquer assunto sobre mangás, autores, revistas e cultura pop japonesa, coreana e chinesa.</p>
+      </div>
+      <div class="flex gap-2">
+        <input id="wikiQ" type="search" autocomplete="off" placeholder="Ex.: Osamu Tezuka, Shōnen Jump, webtoon..." onkeydown="if(event.key==='Enter')wikiSearch(this.value)" class="flex-1 min-w-0 bg-[#0b0b11] border border-edge rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-crimson focus:outline-none" />
+        <button type="button" onclick="wikiSearch(document.getElementById('wikiQ').value)" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Buscar</button>
+      </div>
+      <div id="wikiChips" class="flex flex-wrap gap-2"></div>
+      <div id="wikiGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0"></div>
+      <p class="text-[11px] text-zinc-500">Textos da Wikipédia em português, licença CC BY-SA 4.0. Cada card leva ao artigo original, com autores e histórico.</p>
+    </div>
+  </section>
 
   <section id="view-suggest" class="hidden space-y-6 min-w-0">
     <div>
@@ -296,6 +324,7 @@ html:not(.dark) .theme-ico-moon { display: none; }
       <ul class="space-y-1.5 text-zinc-400">
         <li><button type="button" onclick="go('home')" class="hover:text-white transition">Início</button></li>
         <li><button type="button" onclick="go('catalog')" class="hover:text-white transition">Catálogo</button></li>
+        <li><button type="button" onclick="go('facts')" class="hover:text-white transition">Curiosidades</button></li>
         <li><button type="button" onclick="go('favorites')" class="hover:text-white transition">Favoritos</button></li>
         <li><button type="button" onclick="go('adult')" class="hover:text-white transition">Seção +18</button></li>
         <li><button type="button" onclick="go('suggest')" class="hover:text-white transition">Sugestão</button></li>
@@ -389,7 +418,7 @@ const GENRES = { Action:'Ação', Adventure:'Aventura', Comedy:'Comédia', Drama
 const STATUS = { FINISHED:'Completo', RELEASING:'Em andamento', NOT_YET_RELEASED:'Em breve', CANCELLED:'Cancelado', HIATUS:'Em hiato' };
 const F = 'fragment F on Media{id isAdult title{romaji english} coverImage{large color} averageScore chapters status format countryOfOrigin genres}';
 const FMT = 'format_in:[MANGA,ONE_SHOT]';
-const NAV = [['home','Início'],['catalog','Catálogo'],['favorites','Favoritos'],['adult','+18'],['suggest','Sugestão']];
+const NAV = [['home','Início'],['catalog','Catálogo'],['facts','Curiosidades'],['favorites','Favoritos'],['adult','+18'],['suggest','Sugestão']];
 const ADULT_CHIPS = [
   { label:'Terror', genre:'Horror' }, { label:'Psicológico', genre:'Psychological' },
   { label:'Seinen', tag:'Seinen' }, { label:'Gore', tag:'Gore' }, { label:'Suspense', genre:'Thriller' }
@@ -552,6 +581,12 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replac
 function titleOf(m) { return (m.title && (m.title.english || m.title.romaji)) || 'Sem título'; }
 function typeOf(m) { return m.countryOfOrigin === 'KR' ? 'Manhwa' : m.countryOfOrigin === 'CN' ? 'Manhua' : 'Mangá'; }
 function pt(g) { return GENRES[g] || g; }
+const TAGS_PT = {
+  'Super Power':'Superpoderes','Primarily Male Cast':'Elenco Majoritariamente Masculino','Primarily Female Cast':'Elenco Majoritariamente Feminino','Male Protagonist':'Protagonista Masculino','Female Protagonist':'Protagonista Feminina','Ensemble Cast':'Elenco Coletivo','Reincarnation':'Reencarnação','Magic':'Magia','Swordplay':'Combate com Espadas','School':'Escola','Tragedy':'Tragédia','Violence':'Violência','Coming of Age':'Amadurecimento','Anti-Hero':'Anti-herói','Revenge':'Vingança','Survival':'Sobrevivência','Time Manipulation':'Manipulação do Tempo','Post-Apocalyptic':'Pós-apocalíptico','Dystopian':'Distopia','Demons':'Demônios','Gods':'Deuses','Ghost':'Fantasmas','Vampire':'Vampiros','Zombie':'Zumbis','Superhero':'Super-herói','Martial Arts':'Artes Marciais','Pirates':'Piratas','Military':'Militar','War':'Guerra','Space':'Espaço','Aliens':'Alienígenas','Robots':'Robôs','Video Games':'Videogames','Virtual World':'Mundo Virtual','Cultivation':'Cultivo','Historical':'Histórico','Medieval':'Medieval','Detective':'Detetive','Crime':'Crime','Politics':'Política','Philosophy':'Filosofia','Religion':'Religião','Cooking':'Culinária','Food':'Comida','Medicine':'Medicina','Animals':'Animais','Dragons':'Dragões','Cute Girls Doing Cute Things':'Garotas Fofas Fazendo Coisas Fofas','Love Triangle':'Triângulo Amoroso','Harem':'Harém','Reverse Harem':'Harém Reverso',"Boys' Love":'Boys Love',"Girls' Love":'Girls Love','Age Gap':'Diferença de Idade','Marriage':'Casamento','Arranged Marriage':'Casamento Arranjado','Childhood Friends':'Amigos de Infância','Nudity':'Nudez','Drugs':'Drogas','Alcohol':'Álcool','Gambling':'Jogos de Azar','Terrorism':'Terrorismo','Death Game':'Jogo Mortal','Time Loop':'Loop Temporal','Time Skip':'Salto Temporal','Cosmic Horror':'Horror Cósmico','Gender Bending':'Troca de Gênero','Transgender':'Transgênero','Mythology':'Mitologia','Fairy Tale':'Conto de Fadas','Witch':'Bruxas','Elf':'Elfos','Shapeshifting':'Metamorfose','Necromancy':'Necromancia','Alchemy':'Alquimia','Curses':'Maldições','Exorcism':'Exorcismo','Assassins':'Assassinos','Mafia':'Máfia','Police':'Polícia','Baseball':'Beisebol','Basketball':'Basquete','Football':'Futebol','Volleyball':'Vôlei','Tennis':'Tênis','Swimming':'Natação','Boxing':'Boxe','Chess':'Xadrez','Acting':'Atuação','Photography':'Fotografia','Fashion':'Moda','Urban Fantasy':'Fantasia Urbana','High Fantasy':'Alta Fantasia','Slapstick':'Pastelão','Parody':'Paródia','Satire':'Sátira','Surreal Comedy':'Comédia Surreal','Black Comedy':'Humor Negro','Episodic':'Episódico','Anthology':'Antologia','Full Color':'Colorido','Long Strip':'Tira Longa','Web Comic':'Webcomic','Adaptation':'Adaptação','Memory Manipulation':'Manipulação de Memória','Amnesia':'Amnésia','Delinquents':'Delinquentes','Prison':'Prisão','Otaku Culture':'Cultura Otaku','Found Family':'Família Escolhida','Family Life':'Vida Familiar','Parenthood':'Paternidade','Kids':'Crianças','Boarding School':'Internato','College':'Faculdade','Teacher':'Professor(a)','Cars':'Carros','Motorcycles':'Motos','Aviation':'Aviação','Travel':'Viagens','Fishing':'Pesca','Farming':'Agricultura','Royal Affairs':'Realeza','Unrequited Love':'Amor Não Correspondido','Cohabitation':'Coabitação','Heartwarming':'Comovente'
+};
+const ROLES_PT = { 'Story & Art':'História e Arte','Original Creator':'Criador Original','Original Story':'História Original','Character Design':'Design de Personagens','Illustration':'Ilustração','Story':'História','Art':'Arte','Assistant':'Assistente','Translator':'Tradutor(a)' };
+function ptTag(n) { return TAGS_PT[n] || n; }
+function ptRole(r) { return String(r || '').replace(/^(Story & Art|Original Creator|Original Story|Character Design|Illustration|Story|Art|Assistant|Translator)\b/, k => ROLES_PT[k]); }
 function score(m) { return m.averageScore ? (m.averageScore / 10).toFixed(1) : '–'; }
 function cleanDesc(d) { return String(d || '').replace(/~!.*?!~/gs, '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim(); }
 function snap(m) { return { id: m.id, title: titleOf(m), cover: (m.coverImage && m.coverImage.large) || '', color: (m.coverImage && m.coverImage.color) || '', score: m.averageScore || 0, chapters: m.chapters || 0, type: typeOf(m) }; }
@@ -718,7 +753,7 @@ function renderNav() {
 }
 function show(v) {
   view = v;
-  ['home','catalog','favorites','adult','detail','suggest'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
+  ['home','catalog','facts','favorites','adult','detail','suggest'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
   renderNav();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -730,6 +765,7 @@ function go(v) {
   if (v === 'catalog') loadCatalog();
   if (v === 'favorites') renderFavs();
   if (v === 'adult') { renderChips(); loadAdult(); }
+  if (v === 'facts') renderFacts();
 }
 function goBack() { go(prevView === 'detail' ? 'home' : prevView); }
 function focusSearch() { go('catalog'); setTimeout(() => document.getElementById('fQ').focus(), 100); }
@@ -754,6 +790,7 @@ const SHELVES = [
   { k:'co', t:'COMÉDIA', s:'Para rir sem parar', a:'genre:"Comedy",sort:POPULARITY_DESC', dot:'text-yellow-300' }
 ];
 function renderContinue() {
+  renderFact();
   const box = document.getElementById('continueBox');
   const items = Object.keys(progress).map(id => progress[id]).filter(p => p && p.cap > 0 && p.snap).slice(-5).reverse();
   box.innerHTML = items.length ? '<section class="space-y-4 min-w-0"><div><h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2"><span class="text-crimson">&#9679;</span>CONTINUE LENDO</h2><p class="text-xs sm:text-sm text-zinc-400">De onde você parou</p></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 min-w-0">' + items.map(p => snapCard(p.snap)).join('') + '</div></section>' : '';
@@ -1035,8 +1072,8 @@ function renderDetail(m) {
   const isFav = !!favs[id], cap = (progress[id] && progress[id].cap) || 0, total = m.chapters || 0;
   const pct = total ? Math.min(100, Math.round(cap / total * 100)) : 0;
   const sc = ensureSocial(id);
-  const staff = (m.staff && m.staff.edges || []).map(e => esc(e.node.name.full) + ' <span class="text-zinc-500">(' + esc(e.role) + ')</span>').join(' • ');
-  const tags = (m.tags || []).filter(x => !x.isMediaSpoiler).slice(0, 8).map(x => '<span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-zinc-300">' + esc(x.name) + '</span>').join('');
+  const staff = (m.staff && m.staff.edges || []).map(e => esc(e.node.name.full) + ' <span class="text-zinc-500">(' + esc(ptRole(e.role)) + ')</span>').join(' • ');
+  const tags = (m.tags || []).filter(x => !x.isMediaSpoiler).slice(0, 8).map(x => '<span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-zinc-300">' + esc(ptTag(x.name)) + '</span>').join('');
   const official = mmLink(m) + ((m.externalLinks || []).filter(l => !l.isDisabled && l.type === 'STREAMING' && BR_OK.test(l.url)).filter((l, i, arr) => arr.findIndex(x => String(x.site).trim().toLowerCase() === String(l.site).trim().toLowerCase()) === i).map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-crimson/10 border border-crimson/40 hover:border-crimson transition"><span class="font-bold text-sm text-white">' + esc(l.site) + '</span><span class="text-xs text-crimson font-bold">Link oficial &rarr;</span></a>').join(''));
   const stores = official ? '' : '<div class="rounded-xl bg-[#0b0b11] border border-edge p-4 text-sm text-zinc-300 leading-relaxed space-y-2"><p class="font-bold text-white">Ainda não há onde ler esta obra oficialmente.</p><p class="text-zinc-400">Sabe onde ela pode ser lida de forma oficial? Ou você é autor(a) ou tradutor(a) e quer publicar o seu trabalho (por exemplo, uma tradução para o português)? Mande uma mensagem para mim e a obra pode ser postada aqui no Mangário, com os seus créditos. Assim o site cresce junto com a comunidade.</p><p class="text-xs text-zinc-500">Só são aceitos trabalhos com autorização do autor ou da editora.</p><button type="button" onclick="go(\'suggest\')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-rose-600 text-sm font-bold text-white transition">Falar comigo</button></div>';
   const recs = (m.recommendations && m.recommendations.nodes || []).map(n => n.mediaRecommendation).filter(r => r && !r.isAdult);
@@ -1127,6 +1164,65 @@ async function translateDesc(m) {
     if (t) { trCache[m.id] = t; save('rv_tr_v1', trCache); el.textContent = t; note.textContent = 'Tradução automática para o português.'; }
     else note.textContent = 'Sinopse em inglês (limite diário de tradução atingido).';
   } catch (e) { note.textContent = 'Sinopse em inglês (tradução indisponível agora).'; }
+}
+
+
+// ============================ CURIOSIDADES ============================
+const FACTS = [
+  { c:'Origens', t:'De onde vem a palavra "mangá"', p:'O termo (漫画, algo como "desenhos descompromissados") foi popularizado por Katsushika Hokusai, que lançou seus "Hokusai Manga" a partir de 1814. Antes disso, rolos como o Chōjū-giga (séculos XII e XIII), com animais em cenas bem-humoradas, já são vistos como precursores.' },
+  { c:'Origens', t:'O "Deus do Mangá"', p:'Osamu Tezuka (1928–1989) criou obras como Astro Boy e levou ao mangá recursos do cinema, como enquadramentos dinâmicos e cenas em sequência. Esse estilo moldou o mangá moderno do pós-guerra.' },
+  { c:'Formatos', t:'Por que se lê "de trás para frente"', p:'O japonês é tradicionalmente escrito em colunas, da direita para a esquerda. O mangá segue essa lógica: a capa fica onde seria a "última" página e os balões são lidos da direita para a esquerda.' },
+  { c:'Formatos', t:'Manhwa e o webtoon', p:'Manhwa é o quadrinho coreano. Com plataformas como o Naver Webtoon (2004), consolidou-se o formato de rolagem vertical, em cores e pensado para o celular.' },
+  { c:'Formatos', t:'O que é manhua', p:'É o quadrinho chinês. Muitos títulos são de cultivo e artes marciais (xianxia e wuxia) e boa parte usa rolagem vertical e cores, como os manhwas.' },
+  { c:'Formatos', t:'Capítulos e tankōbon', p:'Os capítulos saem primeiro em revistas semanais ou mensais. Os mais populares são reunidos em volumes encadernados, chamados tankōbon.' },
+  { c:'Cultura', t:'Shounen, shoujo, seinen e josei', p:'Não são gêneros, e sim públicos-alvo: shounen (garotos jovens), shoujo (garotas jovens), seinen (homens adultos) e josei (mulheres adultas). Uma história de qualquer gênero pode estar em qualquer um deles.' },
+  { c:'Cultura', t:'Doujinshi e o Comiket', p:'Doujinshi são obras independentes feitas por fãs ou autores amadores. Elas são vendidas em eventos como o Comiket, em Tóquio, uma das maiores feiras do tipo no mundo.' },
+  { c:'Bastidores', t:'O trabalho do mangaká', p:'O autor de mangá é chamado de mangaká. Em serializações semanais ele costuma contar com assistentes para fundos e arte-final, sob prazos apertados. Por isso hiatos são comuns.' },
+  { c:'Bastidores', t:'Sons desenhados', p:'O mangá usa onomatopeias desenhadas na própria arte, como "doki doki" para o coração batendo e "gogogo" para uma tensão crescente. Elas ajudam a "ouvir" a página.' }
+];
+let factCats = [], factCat = 0;
+function factCard(f) { return '<article class="fact-card rounded-2xl bg-panel border border-edge p-5 space-y-2"><span class="inline-flex px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-crimson/15 text-crimson border border-crimson/30">' + f.c + '</span><h3 class="font-black text-white">' + f.t + '</h3><p class="text-sm text-zinc-300 leading-relaxed">' + f.p + '</p></article>'; }
+function setFactCat(i) { factCat = i; renderFacts(); }
+function renderFacts() {
+  factCats = ['Todas'].concat(Array.from(new Set(FACTS.map(f => f.c))));
+  document.getElementById('factChips').innerHTML = factCats.map((c, i) => '<button type="button" onclick="setFactCat(' + i + ')" class="px-4 py-2 rounded-xl text-sm font-bold border ' + (i === factCat ? 'bg-crimson border-crimson text-white' : 'bg-panel border-edge text-zinc-300 hover:text-white') + '">' + c + '</button>').join('');
+  document.getElementById('factGrid').innerHTML = FACTS.filter(f => factCat === 0 || f.c === factCats[factCat]).map(factCard).join('');
+  if (!document.getElementById('wikiChips').innerHTML) {
+    document.getElementById('wikiChips').innerHTML = WIKI_TOPICS.map((t, i) => '<button type="button" onclick="wikiSearch(WIKI_TOPICS[' + i + '])" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border bg-panel border-edge text-zinc-300 hover:text-white hover:border-crimson/70">' + t + '</button>').join('');
+    wikiSearch('Mangá');
+  }
+}
+const WIKI_TOPICS = ['Mangá','Manhwa','Manhua','Mangaká','Shōnen','Seinen','Shōjo','Josei','Doujinshi','Light novel','Webtoon','Tankōbon'];
+const WIKI_BAD = /hentai|er[óo]tic|pornogr|sexual/i;
+const wikiCache = {};
+function wikiCard(p) {
+  const img = p.thumbnail ? '<img src="' + esc(p.thumbnail.source) + '" alt="" loading="lazy" class="w-20 h-24 rounded-lg object-cover shrink-0 bg-obsidian" onerror="this.style.display=\'none\'" />' : '';
+  return '<a href="' + esc(p.fullurl) + '" target="_blank" rel="noopener noreferrer" class="fact-card flex gap-3 rounded-2xl bg-panel border border-edge p-4 min-w-0">' + img + '<div class="min-w-0 space-y-1"><h3 class="font-black text-white">' + esc(p.title) + '</h3><p class="text-xs sm:text-sm text-zinc-300 leading-relaxed clamp3">' + esc(p.extract) + '</p><span class="text-xs font-bold text-crimson">Ler na Wikipédia &rarr;</span></div></a>';
+}
+async function wikiSearch(term) {
+  term = String(term || '').trim();
+  const grid = document.getElementById('wikiGrid');
+  if (term.length < 2 || !grid) return;
+  document.getElementById('wikiQ').value = term;
+  grid.innerHTML = '<div class="col-span-full text-sm text-zinc-400">Buscando na Wikipédia...</div>';
+  try {
+    let list = wikiCache[term];
+    if (!list) {
+      const u = 'https://pt.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(term) + '&gsrlimit=12&prop=extracts|pageimages|info&exintro=1&explaintext=1&exchars=320&exlimit=max&piprop=thumbnail&pithumbsize=240&inprop=url&format=json&origin=*';
+      const j = await (await fetch(u)).json();
+      list = Object.values((j.query && j.query.pages) || {}).sort((a, b) => a.index - b.index).filter(p => p.extract && !WIKI_BAD.test(p.title + ' ' + p.extract));
+      wikiCache[term] = list;
+    }
+    grid.innerHTML = list.length ? list.map(wikiCard).join('') : '<div class="col-span-full rounded-2xl bg-panel border border-edge p-6 text-center text-zinc-400">Nada encontrado para "' + esc(term) + '".</div>';
+  } catch (e) {
+    grid.innerHTML = '<div class="col-span-full rounded-2xl bg-panel border border-edge p-6 text-center text-zinc-400">Não foi possível buscar na Wikipédia agora. Tente de novo em instantes.</div>';
+  }
+}
+function renderFact() {
+  const el = document.getElementById('factBox');
+  if (!el) return;
+  const f = FACTS[Math.floor(Date.now() / 864e5) % FACTS.length];
+  el.innerHTML = '<section class="rounded-2xl border border-crimson/40 bg-crimson/10 p-5 sm:p-6 space-y-2"><p class="text-[11px] font-black uppercase tracking-wider text-crimson">&#9679; Curiosidade do dia</p><h2 class="text-lg font-black text-white">' + f.t + '</h2><p class="text-sm text-zinc-300 leading-relaxed">' + f.p + '</p><button type="button" onclick="go(\'facts\')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-rose-600 text-xs font-bold text-white transition">Ver mais curiosidades</button></section>';
 }
 
 document.addEventListener('DOMContentLoaded', function () {
