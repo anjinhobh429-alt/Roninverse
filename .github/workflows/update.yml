@@ -1,0 +1,19 @@
+name: RoninVerse Weekly Check
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping-anilist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar API do AniList
+        run: |
+          curl -sf -X POST -H "Content-Type: application/json" \
+            -d '{"query":"query{Page(perPage:1){media(type:MANGA,sort:TRENDING_DESC){id}}}"}' \
+            https://graphql.anilist.co | head -c 200
